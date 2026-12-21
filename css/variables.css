@@ -1,244 +1,53 @@
+/* Agustinos Bolivia — tokens de diseño.
+   Paleta roja y blanca basada en #96192E. El rojo se usa como las rúbricas de un misal:
+   protagonista, pero puntual. Blanco ~70 %, rojo ~20 %, tinta ~10 %. */
 :root {
-  /* Paleta Institucional Agustiniana (inspirada en agustinos.es con identidad para Bolivia) */
-  --clr-primary: #9e1b32;          /* Rojo carmesí agustiniano (Corazón ardiente) */
-  --clr-primary-dark: #7a1224;     /* Granate profundo */
-  --clr-primary-light: #c82846;    /* Carmesí vibrante */
-  --clr-primary-soft: rgba(158, 27, 50, 0.08);
+  /* Color */
+  --rojo: #96192E;
+  --rojo-oscuro: #6E1121;
+  --rojo-claro: #B8324A;
+  --rojo-tinte: #F6ECEE;
+  --blanco: #FFFFFF;
+  --hueso: #FAF7F5;
+  --tinta: #1F1A1B;
+  --gris: #6B6466;
+  --linea: #E7DEDF;
 
-  --clr-gold: #c59b27;             /* Dorado litúrgico e institucional */
-  --clr-gold-light: #e0b844;
-  --clr-gold-soft: rgba(197, 155, 39, 0.14);
-
-  --clr-navy: #18243c;             /* Azul profundo institucional (Interioridad y estudio) */
-  --clr-navy-light: #253659;
-  --clr-navy-dark: #0f172a;
-
-  --clr-bg: #fcfaf7;               /* Fondo cálido crema suave */
-  --clr-bg-alt: #f4efe6;           /* Fondo secundario piedra/pergamino */
-  --clr-surface: #ffffff;          /* Superficie de tarjetas */
-
-  --clr-text: #2c2a29;             /* Texto principal oscuro cálido */
-  --clr-text-muted: #64605d;       /* Texto secundario */
-  --clr-text-light: #948f8a;       /* Texto auxiliar */
-  --clr-white: #ffffff;
-
-  --clr-border: #e6dfd5;
-  --clr-border-light: #f0ebe1;
-
-  --clr-success: #1f7a4c;
-  --clr-info: #1d5b8c;
+  /* Capas planas sobre fotos (sin degradados) */
+  --velo-tinta: rgba(31, 26, 27, 0.52);
+  --velo-rojo: rgba(110, 17, 33, 0.82);
+  --texto-sobre-rojo: rgba(255, 255, 255, 0.86);
 
   /* Tipografía */
-  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
-  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Libre Caslon Display', 'Libre Caslon Text', Georgia, serif;
+  --font-serif: 'Libre Caslon Text', Georgia, serif;
+  --font-sans: 'Libre Franklin', 'Segoe UI', system-ui, sans-serif;
 
-  /* Espaciados y Contenedores */
-  --container-max: 1280px;
-  --container-narrow: 960px;
-  --header-height: 80px;
-  --topbar-height: 40px;
+  /* Escala (razón ~1.25 en móvil, ~1.333 en escritorio) */
+  --fs-xs: 0.8125rem;
+  --fs-sm: 0.9375rem;
+  --fs-base: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --fs-lead: clamp(1.125rem, 1.05rem + 0.4vw, 1.3125rem);
+  --fs-h4: clamp(1.15rem, 1.1rem + 0.25vw, 1.3rem);
+  --fs-h3: clamp(1.35rem, 1.2rem + 0.6vw, 1.75rem);
+  --fs-h2: clamp(1.9rem, 1.45rem + 1.9vw, 3.1rem);
+  --fs-h1: clamp(2.5rem, 1.7rem + 3.6vw, 4.75rem);
+  --fs-quote: clamp(1.75rem, 1.2rem + 2.6vw, 3.6rem);
 
-  /* Bordes y Sombras */
-  --radius-sm: 6px;
-  --radius-md: 12px;
-  --radius-lg: 20px;
-  --radius-xl: 28px;
-  --radius-full: 9999px;
+  --lh-tight: 1.12;
+  --lh-head: 1.2;
+  --lh-body: 1.65;
+  --measure: 68ch;
 
-  --shadow-xs: 0 2px 6px rgba(24, 36, 60, 0.04);
-  --shadow-sm: 0 4px 16px rgba(24, 36, 60, 0.07);
-  --shadow-md: 0 12px 32px rgba(24, 36, 60, 0.10);
-  --shadow-lg: 0 20px 48px rgba(24, 36, 60, 0.16);
-  --shadow-primary: 0 10px 26px rgba(158, 27, 50, 0.25);
+  /* Espacio */
+  --gap: clamp(1.25rem, 2.5vw, 2rem);
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --section: clamp(4rem, 9vw, 7.5rem);
+  --max: 1240px;
 
-  /* Transiciones */
-  --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-  --transition-base: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-  --transition-slow: 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* Reset y Base */
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-html {
-  scroll-behavior: smooth;
-  font-size: 16px;
-  -webkit-text-size-adjust: 100%;
-  width: 100%;
-  max-width: 100%;
-  overflow-x: hidden;
-}
-
-body {
-  font-family: var(--font-sans);
-  color: var(--clr-text);
-  background-color: var(--clr-bg);
-  line-height: 1.65;
-  width: 100%;
-  max-width: 100%;
-  overflow-x: hidden;
-  position: relative;
-  -webkit-font-smoothing: antialiased;
-}
-
-body.menu-open {
-  overflow: hidden;
-}
-
-h1, h2, h3, h4, .serif-heading {
-  font-family: var(--font-serif);
-  font-weight: 700;
-  line-height: 1.18;
-  color: var(--clr-navy);
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-  transition: color var(--transition-fast);
-}
-
-img {
-  max-width: 100%;
-  height: auto;
-  display: block;
-}
-
-ul {
-  list-style: none;
-}
-
-button, input, select, textarea {
-  font-family: inherit;
-  font-size: 1rem; /* 16px default evita auto-zoom en Safari iOS */
-  border: none;
-  outline: none;
-  background: none;
-}
-
-button {
-  cursor: pointer;
-  touch-action: manipulation;
-}
-
-.container {
-  width: 100%;
-  max-width: var(--container-max);
-  margin: 0 auto;
-  padding: 0 1.5rem;
-}
-
-.container-narrow {
-  width: 100%;
-  max-width: var(--container-narrow);
-  margin: 0 auto;
-  padding: 0 1.5rem;
-}
-
-@media (max-width: 640px) {
-  .container,
-  .container-narrow {
-    padding: 0 1.15rem;
-  }
-}
-
-.section-padding {
-  padding: clamp(3.5rem, 6.5vw, 5.5rem) 0;
-}
-
-.section-padding-sm {
-  padding: clamp(2.25rem, 4.5vw, 3.5rem) 0;
-}
-
-.bg-alt {
-  background-color: var(--clr-bg-alt);
-}
-
-.bg-navy {
-  background-color: var(--clr-navy);
-  color: var(--clr-white);
-}
-
-.bg-primary {
-  background-color: var(--clr-primary);
-  color: var(--clr-white);
-}
-
-/* Encabezados de Sección */
-.section-header {
-  margin-bottom: clamp(2rem, 4vw, 3.25rem);
-}
-
-.section-header.center {
-  text-align: center;
-  max-width: 720px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.section-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: clamp(0.72rem, 1.4vw, 0.82rem);
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  color: var(--clr-primary);
-  margin-bottom: 0.65rem;
-}
-
-.section-eyebrow::before {
-  content: "";
-  display: inline-block;
-  width: 22px;
-  height: 2px;
-  background-color: var(--clr-gold);
-}
-
-.section-header.center .section-eyebrow::after {
-  content: "";
-  display: inline-block;
-  width: 22px;
-  height: 2px;
-  background-color: var(--clr-gold);
-}
-
-.section-title {
-  font-size: clamp(1.85rem, 3.8vw, 3.1rem);
-  color: var(--clr-navy);
-  margin-bottom: 0.85rem;
-  letter-spacing: -0.01em;
-}
-
-.section-subtitle {
-  font-size: clamp(0.95rem, 1.5vw, 1.08rem);
-  color: var(--clr-text-muted);
-  line-height: 1.7;
-}
-
-/* Animaciones Reveal */
-.reveal {
-  opacity: 0;
-  transform: translateY(22px);
-  transition: opacity 0.65s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.65s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-.reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .reveal {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
-  }
+  /* Forma */
+  --r: 2px;
+  --rule: 1px solid var(--linea);
+  --header-h: 76px;
+  --tap: 44px;
 }

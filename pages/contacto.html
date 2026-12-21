@@ -1,28 +1,35 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="no-js">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Comunidades y Contacto — Agustinos Bolivia | Orden de San Agustín</title>
   <meta name="description" content="Directorio de conventos, colegios, casas de formación y templos agustinos en Bolivia. Ubicaciones, teléfonos, horarios de misas y formulario de contacto.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_BO">
+  <meta property="og:site_name" content="Agustinos Bolivia">
+  <meta property="og:title" content="Comunidades y Contacto — Agustinos Bolivia | Orden de San Agustín">
+  <meta property="og:description" content="Directorio de conventos, colegios, casas de formación y templos agustinos en Bolivia. Ubicaciones, teléfonos, horarios de misas y formulario de contacto.">
+  <meta property="og:image" content="../assets/img/hero-comunidad.jpg">
+  <meta name="theme-color" content="#96192E">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
 
-  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Libre+Franklin:wght@400;500;600&display=swap" rel="stylesheet">
 
-  <!-- Hojas de Estilo -->
   <link rel="stylesheet" href="../css/variables.css">
   <link rel="stylesheet" href="../css/layout.css">
   <link rel="stylesheet" href="../css/components.css">
   <link rel="stylesheet" href="../css/pages.css">
 </head>
-<body>
+<body data-page="contacto" data-base="../">
 
   <!-- Contenedor del Encabezado Institucional Dinámico -->
   <div id="headerPlaceholder"></div>
 
-  <main>
+  <main id="main">
     <!-- Page Hero -->
     <section class="page-hero">
       <div class="page-hero-bg" style="background-image: url('https://images.unsplash.com/photo-1548625361-16a798993264?auto=format&fit=crop&w=1920&q=80');"></div>
@@ -171,52 +178,8 @@
   <!-- Contenedor del Pie de Página y Modales Dinámicos -->
   <div id="footerPlaceholder"></div>
   <div id="modalsPlaceholder"></div>
-
-  <!-- Scripts Modulares -->
   <script src="../js/data.js"></script>
   <script src="../js/components.js"></script>
   <script src="../js/main.js"></script>
-  <script>
-    document.getElementById('headerPlaceholder').innerHTML = renderInstitutionalHeader('contacto', '../');
-    document.getElementById('footerPlaceholder').innerHTML = renderInstitutionalFooter('../');
-    document.getElementById('modalsPlaceholder').innerHTML = renderModalsAndOverlays();
-
-    function renderCommunities(filter = 'all') {
-      const container = document.getElementById('communitiesGrid');
-      if (!container || typeof AGUSTINOS_DATA === 'undefined') return;
-
-      const filtered = filter === 'all'
-        ? AGUSTINOS_DATA.communities
-        : AGUSTINOS_DATA.communities.filter(c => c.dept === filter);
-
-      container.innerHTML = filtered.map(c => `
-        <div class="community-card reveal">
-          <div>
-            <span class="community-city-badge">${escapeHtml(c.city)}</span>
-            <h3 class="community-name">${escapeHtml(c.name)}</h3>
-            <p class="community-desc">${escapeHtml(c.description)}</p>
-          </div>
-          <div class="community-details">
-            <div><strong>Dirección:</strong> ${escapeHtml(c.address)}</div>
-            <div><strong>Tel:</strong> <a href="tel:${escapeHtml(c.phone)}" style="color: var(--clr-primary);">${escapeHtml(c.phone)}</a></div>
-            <div><strong>Horarios:</strong> ${escapeHtml(c.schedule)}</div>
-          </div>
-        </div>
-      `).join('');
-
-      initScrollReveal();
-    }
-
-    renderCommunities('all');
-
-    // Filtros de comunidades
-    document.querySelectorAll('#commFilterTabs .filter-tab').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('#commFilterTabs .filter-tab').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        renderCommunities(btn.dataset.filter);
-      });
-    });
-  </script>
 </body>
 </html>

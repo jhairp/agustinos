@@ -1,528 +1,373 @@
 /**
- * Lógica Principal e Interacciones - Agustinos Bolivia
- * Optimizado para experiencia fluida en móviles, tablets y computadoras
+ * Comportamiento del sitio — Agustinos Bolivia
+ * Cada página declara <body data-page="…" data-base="…">; aquí se inyectan header,
+ * footer y modales, y se ejecuta el inicializador de esa página (PAGE_INIT).
  */
 
-document.addEventListener('DOMContentLoaded', () => {
-  initHeader();
-  initGlobalSearch();
-  initHeroSlider();
-  initContentModals();
-  initFAQAccordion();
-  initScrollReveal();
-  initForms();
+const BASE = document.body.dataset.base || '';
+const PAGE = document.body.dataset.page || '';
+window.SITE_BASE = BASE;
+document.documentElement.classList.remove('no-js');
+
+function escapeHtml(text) {
+  if (text === undefined || text === null) return '';
+  return String(text)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+}
+
+const DATA = typeof AGUSTINOS_DATA !== 'undefined' ? AGUSTINOS_DATA : { communities: [], news: [], saints: [], quotes: [], faqs: [] };
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+
+/* --------------------------------------------------------------------------
+   Utilidades de formato
+   -------------------------------------------------------------------------- */
+const MONTHS = { ene: 'enero', jan: 'enero', feb: 'febrero', mar: 'marzo', abr: 'abril', apr: 'abril', may: 'mayo', jun: 'junio', jul: 'julio', ago: 'agosto', aug: 'agosto', sep: 'septiembre', oct: 'octubre', nov: 'noviembre', dic: 'diciembre', dec: 'diciembre' };
+
+// "18 Oct 2026" -> "18 de octubre de 2026"
+function longDate(d) {
+  const m = /^(\d{1,2})\s+(\w{3})\w*\s+(\d{4})$/.exec(String(d).trim());
+  const month = m && MONTHS[m[2].toLowerCase()];
+  return month ? `${Number(m[1])} de ${month} de ${m[3]}` : d;
+}
+
+const telHref = phone => String(phone).replace(/[^\d+]/g, '');
+
+/* --------------------------------------------------------------------------
+   Estructura compartida
+   -------------------------------------------------------------------------- */
+function injectChrome() {
+  const slots = [
+    ['headerPlaceholder', () => renderInstitutionalHeader(PAGE, BASE)],
+    ['footerPlaceholder', () => renderInstitutionalFooter(BASE)],
+    ['modalsPlaceholder', () => renderModalsAndOverlays()]
+  ];
+  // outerHTML: el header no queda envuelto en un div (sticky necesita al body como padre)
+  for (const [id, render] of slots) { const el = document.getElementById(id); if (el) el.outerHTML = render(); }
+}
+
+/* Fotos que aún no existen: se oculta la <img> y queda el marcador */
+function markMissing(img) { img.closest('.media')?.classList.add('is-missing'); }
+document.addEventListener('error', e => { if (e.target.tagName === 'IMG') markMissing(e.target); }, true);
+function checkMedia(root = document) {
+  $$('.media img', root).forEach(img => { if (img.complete && img.naturalWidth === 0) markMissing(img); });
+}
+
+/* --------------------------------------------------------------------------
+   Modales (buscador, lector) con foco atrapado y devuelto al disparador
+   -------------------------------------------------------------------------- */
+let openLayer = null;
+let lastFocus = null;
+
+function openLayerEl(el, focusTarget) {
+  if (!openLayer) lastFocus = document.activeElement;
+  else openLayer.hidden = true;
+  el.hidden = false;
+  openLayer = el;
+  document.body.classList.add('is-locked');
+  (focusTarget || $('[data-close]', el) || el).focus();
+}
+
+function closeLayer(restoreFocus = true) {
+  if (!openLayer) return;
+  openLayer.hidden = true;
+  openLayer = null;
+  document.body.classList.remove('is-locked');
+  if (restoreFocus && lastFocus) lastFocus.focus();
+}
+
+document.addEventListener('keydown', e => {
+  if (!openLayer) return;
+  if (e.key === 'Escape') { closeLayer(); return; }
+  if (e.key !== 'Tab') return;
+  const focusables = $$('a[href], button:not([disabled]), input, select, textarea, [tabindex="0"]', openLayer).filter(n => n.offsetParent !== null);
+  if (!focusables.length) return;
+  const first = focusables[0], last = focusables[focusables.length - 1];
+  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
 });
 
-/* ==========================================================================
-   HEADER & NAVEGACIÓN MÓVIL RESPONSIVA (DRAWER CON BACKDROP)
-   ========================================================================== */
-function initHeader() {
-  const header = document.getElementById('siteHeader');
-  const mobileToggle = document.getElementById('mobileMenuToggle');
-  const drawerClose = document.getElementById('mobileDrawerClose');
-  const mobileBackdrop = document.getElementById('mobileNavBackdrop');
-  const drawer = document.getElementById('mobileNavDrawer');
-
-  if (header) {
-    window.addEventListener('scroll', () => {
-      if (window.scrollY > 30) {
-        header.classList.add('scrolled');
-      } else {
-        header.classList.remove('scrolled');
-      }
-    }, { passive: true });
-  }
-
-  function openMobileDrawer() {
-    if (drawer) drawer.classList.add('open');
-    if (mobileBackdrop) mobileBackdrop.classList.add('show');
-    document.body.classList.add('menu-open');
-  }
-
-  function closeMobileDrawer() {
-    if (drawer) drawer.classList.remove('open');
-    if (mobileBackdrop) mobileBackdrop.classList.remove('show');
-    document.body.classList.remove('menu-open');
-  }
-
-  if (mobileToggle) {
-    mobileToggle.addEventListener('click', (e) => {
-      e.stopPropagation();
-      openMobileDrawer();
-    });
-  }
-
-  if (drawerClose) {
-    drawerClose.addEventListener('click', (e) => {
-      e.stopPropagation();
-      closeMobileDrawer();
-    });
-  }
-
-  if (mobileBackdrop) {
-    mobileBackdrop.addEventListener('click', closeMobileDrawer);
-  }
-
-  // Cerrar con Escape o al redimensionar a pantalla de escritorio
-  window.addEventListener('resize', () => {
-    if (window.innerWidth > 1080 && drawer && drawer.classList.contains('open')) {
-      closeMobileDrawer();
-    }
-  });
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && drawer && drawer.classList.contains('open')) {
-      closeMobileDrawer();
-    }
-  });
-
-  // Manejo de acordeón y submenús dentro del cajón móvil
-  if (drawer) {
-    const toggleBtns = drawer.querySelectorAll('.drawer-toggle-btn');
-    toggleBtns.forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        e.preventDefault();
-        const parentItem = btn.closest('.drawer-item');
-        const isOpen = parentItem.classList.contains('open');
-
-        // Cerrar otros para mantener orden
-        drawer.querySelectorAll('.drawer-item.has-sub').forEach(item => {
-          if (item !== parentItem) item.classList.remove('open');
-        });
-
-        parentItem.classList.toggle('open', !isOpen);
-      });
-    });
-
-    // Cualquier enlace de navegación cierra el menú
-    const allLinks = drawer.querySelectorAll('a');
-    allLinks.forEach(link => {
-      link.addEventListener('click', () => {
-        closeMobileDrawer();
-      });
-    });
-  }
-}
-
-/* ==========================================================================
-   BUSCADOR GLOBAL INSTANTÁNEO
-   ========================================================================== */
-function initGlobalSearch() {
-  const trigger = document.getElementById('globalSearchTrigger');
-  const overlay = document.getElementById('searchOverlay');
-  const closeBtn = document.getElementById('closeSearchBtn');
-  const searchInput = document.getElementById('globalSearchInput');
-  const resultsContainer = document.getElementById('searchResultsContainer');
-
-  if (!trigger || !overlay || !searchInput) return;
-
-  function openSearch() {
-    overlay.classList.add('open');
-    document.body.classList.add('menu-open');
-    setTimeout(() => searchInput.focus(), 150);
-  }
-
-  function closeSearch() {
-    overlay.classList.remove('open');
-    document.body.classList.remove('menu-open');
-    searchInput.value = '';
-    renderSearchInitial();
-  }
-
-  trigger.addEventListener('click', openSearch);
-  if (closeBtn) closeBtn.addEventListener('click', closeSearch);
-
-  overlay.addEventListener('click', (e) => {
-    if (e.target === overlay) closeSearch();
-  });
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && overlay.classList.contains('open')) {
-      closeSearch();
-    }
-  });
-
-  function renderSearchInitial() {
-    if (!resultsContainer) return;
-    resultsContainer.innerHTML = `
-      <div style="padding: 1.5rem; color: var(--clr-text-light); text-align: center; font-size: 0.95rem;">
-        Escribe palabras clave como "Cochabamba", "Colegio", "Noviciado", "San Nicolás" o temas de interés.
-      </div>
-    `;
-  }
-
-  searchInput.addEventListener('input', (e) => {
-    const query = e.target.value.trim().toLowerCase();
-    if (query.length < 2) {
-      renderSearchInitial();
-      return;
-    }
-
-    if (typeof AGUSTINOS_DATA === 'undefined') return;
-
-    const matches = [];
-
-    // Buscar en comunidades
-    AGUSTINOS_DATA.communities.forEach(c => {
-      if (c.name.toLowerCase().includes(query) || c.city.toLowerCase().includes(query) || c.description.toLowerCase().includes(query)) {
-        matches.push({
-          type: "Comunidad / Obra",
-          title: c.name,
-          subtitle: `${c.city} — ${c.role}`,
-          action: () => openCommunityModal(c)
-        });
-      }
-    });
-
-    // Buscar en noticias
-    AGUSTINOS_DATA.news.forEach(n => {
-      if (n.title.toLowerCase().includes(query) || n.excerpt.toLowerCase().includes(query) || n.categoryLabel.toLowerCase().includes(query)) {
-        matches.push({
-          type: "Noticia",
-          title: n.title,
-          subtitle: `${n.date} • ${n.categoryLabel}`,
-          action: () => openNewsModal(n.id)
-        });
-      }
-    });
-
-    // Buscar en santos
-    AGUSTINOS_DATA.saints.forEach(s => {
-      if (s.name.toLowerCase().includes(query) || s.title.toLowerCase().includes(query) || s.bio.toLowerCase().includes(query)) {
-        matches.push({
-          type: "Santos y Testigos",
-          title: s.name,
-          subtitle: `${s.title} (Fiesta: ${s.feast})`,
-          action: () => openSaintModal(s.id)
-        });
-      }
-    });
-
-    if (matches.length === 0) {
-      resultsContainer.innerHTML = `
-        <div style="padding: 2rem; text-align: center; color: var(--clr-text-muted);">
-          No se encontraron resultados para "<strong>${escapeHtml(query)}</strong>".
-        </div>
-      `;
-      return;
-    }
-
-    resultsContainer.innerHTML = matches.map((m, idx) => `
-      <div class="search-result-item" data-index="${idx}" style="cursor: pointer;">
-        <div>
-          <h4 style="font-size: 1.02rem; margin-bottom: 0.2rem; color: var(--clr-navy);">${escapeHtml(m.title)}</h4>
-          <p style="font-size: 0.84rem; color: var(--clr-text-muted);">${escapeHtml(m.subtitle)}</p>
-        </div>
-        <span class="search-result-tag">${escapeHtml(m.type)}</span>
-      </div>
-    `).join('');
-
-    resultsContainer.querySelectorAll('.search-result-item').forEach(el => {
-      el.addEventListener('click', () => {
-        const idx = el.dataset.index;
-        closeSearch();
-        matches[idx].action();
-      });
-    });
+function initLayers() {
+  document.addEventListener('click', e => {
+    if (e.target.closest('[data-close]') || e.target.classList.contains('modal')) closeLayer();
+    const news = e.target.closest('[data-news-id]');
+    if (news) openNewsModal(news.dataset.newsId);
+    const saint = e.target.closest('[data-saint-id]');
+    if (saint) openSaintModal(saint.dataset.saintId);
   });
 }
 
-/* ==========================================================================
-   HERO SLIDER TOUCH & AUTO
-   ========================================================================== */
-function initHeroSlider() {
-  const slider = document.querySelector('.hero-slider');
-  const slides = document.querySelectorAll('.hero-slide');
-  const dotsContainer = document.getElementById('heroDots');
-  const prevBtn = document.getElementById('heroPrev');
-  const nextBtn = document.getElementById('heroNext');
-
-  if (slides.length === 0) return;
-
-  let currentSlide = 0;
-  let timer = null;
-
-  if (dotsContainer) {
-    dotsContainer.innerHTML = '';
-    slides.forEach((_, idx) => {
-      const dot = document.createElement('button');
-      dot.className = `hero-dot ${idx === 0 ? 'active' : ''}`;
-      dot.setAttribute('aria-label', `Ir a diapositiva ${idx + 1}`);
-      dot.addEventListener('click', () => goToSlide(idx));
-      dotsContainer.appendChild(dot);
-    });
-  }
-
-  function updateSlider() {
-    slides.forEach((slide, idx) => {
-      slide.classList.toggle('active', idx === currentSlide);
-    });
-
-    if (dotsContainer) {
-      const dots = dotsContainer.querySelectorAll('.hero-dot');
-      dots.forEach((dot, idx) => {
-        dot.classList.toggle('active', idx === currentSlide);
-      });
-    }
-  }
-
-  function goToSlide(idx) {
-    currentSlide = (idx + slides.length) % slides.length;
-    updateSlider();
-    resetTimer();
-  }
-
-  function nextSlide() {
-    goToSlide(currentSlide + 1);
-  }
-
-  function prevSlide() {
-    goToSlide(currentSlide - 1);
-  }
-
-  function resetTimer() {
-    if (timer) clearInterval(timer);
-    timer = setInterval(nextSlide, 7000);
-  }
-
-  if (nextBtn) nextBtn.addEventListener('click', nextSlide);
-  if (prevBtn) prevBtn.addEventListener('click', prevSlide);
-
-  // Soporte básico para swipe táctil en móvil
-  if (slider) {
-    let touchStartX = 0;
-    let touchEndX = 0;
-
-    slider.addEventListener('touchstart', (e) => {
-      touchStartX = e.changedTouches[0].screenX;
-    }, { passive: true });
-
-    slider.addEventListener('touchend', (e) => {
-      touchEndX = e.changedTouches[0].screenX;
-      if (touchStartX - touchEndX > 45) {
-        nextSlide();
-      } else if (touchEndX - touchStartX > 45) {
-        prevSlide();
-      }
-    }, { passive: true });
-  }
-
-  resetTimer();
+function showContent(html) {
+  const body = $('#contentBody');
+  body.innerHTML = html;
+  checkMedia(body);
+  openLayerEl($('#contentModal'));
 }
 
-/* ==========================================================================
-   MODALES DE CONTENIDO (Noticias y Santos)
-   ========================================================================== */
-function initContentModals() {
-  const backdrop = document.getElementById('contentModalBackdrop');
-  const closeBtn = document.getElementById('closeContentModalBtn');
+function openNewsModal(id) {
+  const n = DATA.news.find(x => String(x.id) === String(id));
+  if (!n) return;
+  showContent(`
+    <p class="news-meta"><span class="cat">${escapeHtml(n.categoryLabel)}</span> · ${escapeHtml(longDate(n.date))} · ${escapeHtml(n.readTime)}</p>
+    <h2 id="contentTitle">${escapeHtml(n.title)}</h2>
+    ${media(n.thumb, n.title, '3x2')}
+    <div class="article">${escapeHtml(n.content)}</div>
+    <div class="modal-foot"><a class="text-link" href="${BASE}pages/contacto.html">¿Quieres más información o colaborar? Escríbenos</a></div>`);
+}
 
-  if (!backdrop) return;
+function openSaintModal(id) {
+  const s = DATA.saints.find(x => x.id === id);
+  if (!s) return;
+  showContent(`
+    <p class="news-meta">Fiesta: ${escapeHtml(s.feast)}</p>
+    <h2 id="contentTitle">${escapeHtml(s.name)}</h2>
+    <p class="lead">${escapeHtml(s.title)}</p>
+    <blockquote class="quote"><p>«${escapeHtml(s.quote)}»</p></blockquote>
+    <p>${escapeHtml(s.bio)}</p>`);
+}
 
-  function closeModal() {
-    backdrop.classList.remove('open');
-    document.body.classList.remove('menu-open');
-  }
+function communityFacts(c) {
+  return `<dl class="facts">
+    <div><dt>Dirección</dt><dd>${escapeHtml(c.address)}</dd></div>
+    <div><dt>Horario</dt><dd>${escapeHtml(c.schedule)}</dd></div>
+    <div><dt>Teléfono</dt><dd><a href="tel:${telHref(c.phone)}">${escapeHtml(c.phone)}</a></dd></div>
+    <div><dt>Correo</dt><dd><a href="mailto:${escapeHtml(c.email)}">${escapeHtml(c.email)}</a></dd></div>
+  </dl>`;
+}
 
-  if (closeBtn) closeBtn.addEventListener('click', closeModal);
+function openCommunityModal(c) {
+  showContent(`
+    <p class="news-meta">${escapeHtml(c.city)}</p>
+    <h2 id="contentTitle">${escapeHtml(c.name)}</h2>
+    <p class="lead">${escapeHtml(c.role)}</p>
+    ${media(c.image, c.name, '3x2')}
+    <p>${escapeHtml(c.description)}</p>
+    <div class="modal-foot">${communityFacts(c)}</div>`);
+}
 
-  backdrop.addEventListener('click', (e) => {
-    if (e.target === backdrop) closeModal();
+/* --------------------------------------------------------------------------
+   Menú móvil
+   -------------------------------------------------------------------------- */
+function initMenu() {
+  const menu = $('#siteMenu'), toggle = $('#menuToggle'), close = $('#menuClose');
+  if (!menu || !toggle) return;
+  const setOpen = open => {
+    toggle.setAttribute('aria-expanded', String(open));
+    if (open) openLayerEl(menu, close);
+    else closeLayer();
+  };
+  toggle.addEventListener('click', () => setOpen(true));
+  close.addEventListener('click', () => setOpen(false));
+  $$('a', menu).forEach(a => a.addEventListener('click', () => closeLayer(false)));
+  window.addEventListener('resize', () => { if (window.innerWidth >= 1140 && openLayer === menu) setOpen(false); });
+  new MutationObserver(() => { if (menu.hidden) toggle.setAttribute('aria-expanded', 'false'); }).observe(menu, { attributes: true, attributeFilter: ['hidden'] });
+}
+
+/* --------------------------------------------------------------------------
+   Buscador global
+   -------------------------------------------------------------------------- */
+function initSearch() {
+  const modal = $('#searchModal'), input = $('#searchInput'), results = $('#searchResults');
+  if (!modal) return;
+  const hint = '<p class="search-hint">Escribe al menos dos letras: «Cochabamba», «colegio», «noviciado», «San Nicolás»…</p>';
+  results.innerHTML = hint;
+
+  $$('[data-open-search]').forEach(b => b.addEventListener('click', () => openLayerEl(modal, input)));
+
+  let matches = [];
+  input.addEventListener('input', () => {
+    const q = input.value.trim().toLowerCase();
+    if (q.length < 2) { results.innerHTML = hint; return; }
+    const has = (...fields) => fields.some(f => String(f).toLowerCase().includes(q));
+    matches = [
+      ...DATA.communities.filter(c => has(c.name, c.city, c.description)).map(c => ({ type: 'Comunidad', title: c.name, sub: `${c.city} — ${c.role}`, run: () => openCommunityModal(c) })),
+      ...DATA.news.filter(n => has(n.title, n.excerpt, n.categoryLabel)).map(n => ({ type: 'Noticia', title: n.title, sub: `${longDate(n.date)} — ${n.categoryLabel}`, run: () => openNewsModal(n.id) })),
+      ...DATA.saints.filter(s => has(s.name, s.title, s.bio)).map(s => ({ type: 'Santos', title: s.name, sub: s.title, run: () => openSaintModal(s.id) }))
+    ];
+    results.innerHTML = matches.length
+      ? matches.map((m, i) => `<button class="search-result" type="button" data-i="${i}"><span><span class="search-title">${escapeHtml(m.title)}</span><span class="search-sub">${escapeHtml(m.sub)}</span></span><span class="search-type">${m.type}</span></button>`).join('')
+      : `<p class="search-hint">No hay resultados para «${escapeHtml(q)}». Prueba con el nombre de una ciudad o de una comunidad.</p>`;
   });
 
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && backdrop.classList.contains('open')) {
-      closeModal();
-    }
+  results.addEventListener('click', e => {
+    const b = e.target.closest('.search-result');
+    if (b) matches[b.dataset.i].run();
   });
 }
 
-function openNewsModal(newsId) {
-  if (typeof AGUSTINOS_DATA === 'undefined') return;
-  const article = AGUSTINOS_DATA.news.find(n => n.id == newsId);
-  if (!article) return;
-
-  const backdrop = document.getElementById('contentModalBackdrop');
-  const body = document.getElementById('contentModalBody');
-  if (!backdrop || !body) return;
-
-  body.innerHTML = `
-    <span class="news-badge" style="position: static; display: inline-block; margin-bottom: 0.8rem;">${escapeHtml(article.categoryLabel)}</span>
-    <h2 style="font-size: clamp(1.6rem, 3.5vw, 2.2rem); color: var(--clr-navy); margin-bottom: 0.8rem; line-height: 1.2;">${escapeHtml(article.title)}</h2>
-    <div style="font-size: 0.85rem; color: var(--clr-text-light); margin-bottom: 1.3rem;">
-      Publicado el ${escapeHtml(article.date)} • ${escapeHtml(article.readTime)} • Vicariato de Bolivia
-    </div>
-    <div style="border-radius: var(--radius-md); overflow: hidden; margin-bottom: 1.4rem; max-height: 360px;">
-      <img src="${article.thumb}" alt="${escapeHtml(article.title)}" style="width: 100%; height: 100%; object-fit: cover;">
-    </div>
-    <div style="font-size: clamp(0.95rem, 1.4vw, 1.05rem); line-height: 1.8; color: var(--clr-text); white-space: pre-line;">
-      ${escapeHtml(article.content)}
-    </div>
-    <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--clr-border-light); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
-      <span style="font-size: 0.85rem; color: var(--clr-text-muted);">¿Quieres más información o colaborar?</span>
-      <a href="contacto.html" class="btn btn-primary" style="padding: 0.6rem 1.4rem; font-size: 0.86rem;">Contactar</a>
-    </div>
-  `;
-
-  document.body.classList.add('menu-open');
-  backdrop.classList.add('open');
-}
-
-function openSaintModal(saintId) {
-  if (typeof AGUSTINOS_DATA === 'undefined') return;
-  const saint = AGUSTINOS_DATA.saints.find(s => s.id === saintId);
-  if (!saint) return;
-
-  const backdrop = document.getElementById('contentModalBackdrop');
-  const body = document.getElementById('contentModalBody');
-  if (!backdrop || !body) return;
-
-  body.innerHTML = `
-    <div style="display: inline-block; padding: 0.3rem 0.8rem; border-radius: var(--radius-full); background: var(--clr-gold-soft); color: var(--clr-gold); font-size: 0.78rem; font-weight: 800; text-transform: uppercase; margin-bottom: 0.8rem;">
-      Fiesta: ${escapeHtml(saint.feast)}
-    </div>
-    <h2 style="font-size: clamp(1.7rem, 3.8vw, 2.3rem); color: var(--clr-navy); margin-bottom: 0.4rem;">${escapeHtml(saint.name)}</h2>
-    <p style="font-size: 1rem; color: var(--clr-primary); font-weight: 600; margin-bottom: 1.35rem;">${escapeHtml(saint.title)}</p>
-    
-    <div style="padding: 1.25rem 1.4rem; border-left: 4px solid var(--clr-primary); background: var(--clr-primary-soft); font-family: var(--font-serif); font-size: clamp(1.1rem, 2vw, 1.25rem); font-style: italic; color: var(--clr-navy); margin-bottom: 1.5rem; border-radius: 0 var(--radius-sm) var(--radius-sm) 0;">
-      "${escapeHtml(saint.quote)}"
-    </div>
-
-    <h4 style="font-size: 1.15rem; color: var(--clr-navy); margin-bottom: 0.65rem;">Semblanza e Inspiración</h4>
-    <p style="font-size: clamp(0.95rem, 1.4vw, 1.02rem); line-height: 1.8; color: var(--clr-text-muted); margin-bottom: 2rem;">
-      ${escapeHtml(saint.bio)}
-    </p>
-
-    <div style="text-align: right;">
-      <button class="btn btn-primary" onclick="document.getElementById('contentModalBackdrop').classList.remove('open'); document.body.classList.remove('menu-open');" style="padding: 0.6rem 1.6rem;">Cerrar</button>
-    </div>
-  `;
-
-  document.body.classList.add('menu-open');
-  backdrop.classList.add('open');
-}
-
-function openCommunityModal(comm) {
-  const backdrop = document.getElementById('contentModalBackdrop');
-  const body = document.getElementById('contentModalBody');
-  if (!backdrop || !body) return;
-
-  body.innerHTML = `
-    <span class="community-city-badge">${escapeHtml(comm.city)}</span>
-    <h2 style="font-size: clamp(1.5rem, 3vw, 2rem); color: var(--clr-navy); margin-bottom: 0.5rem;">${escapeHtml(comm.name)}</h2>
-    <p style="font-size: 0.96rem; color: var(--clr-primary); font-weight: 600; margin-bottom: 1.35rem;">${escapeHtml(comm.role)}</p>
-    
-    <div style="border-radius: var(--radius-md); overflow: hidden; margin-bottom: 1.35rem; height: clamp(180px, 25vw, 260px);">
-      <img src="${comm.image}" alt="${escapeHtml(comm.name)}" style="width: 100%; height: 100%; object-fit: cover;">
-    </div>
-
-    <p style="font-size: 0.96rem; line-height: 1.7; color: var(--clr-text-muted); margin-bottom: 1.35rem;">
-      ${escapeHtml(comm.description)}
-    </p>
-
-    <div style="background: var(--clr-bg-alt); padding: 1.15rem; border-radius: var(--radius-md); display: flex; flex-direction: column; gap: 0.55rem; font-size: 0.88rem;">
-      <div><strong>Dirección:</strong> ${escapeHtml(comm.address)}</div>
-      <div><strong>Teléfono:</strong> <a href="tel:${escapeHtml(comm.phone)}" style="color: var(--clr-primary); font-weight: 600;">${escapeHtml(comm.phone)}</a></div>
-      <div><strong>Email:</strong> <a href="mailto:${escapeHtml(comm.email)}" style="color: var(--clr-primary); font-weight: 600;">${escapeHtml(comm.email)}</a></div>
-      <div><strong>Horarios / Misas:</strong> ${escapeHtml(comm.schedule)}</div>
-    </div>
-  `;
-
-  document.body.classList.add('menu-open');
-  backdrop.classList.add('open');
-}
-
-/* ==========================================================================
-   ACORDEÓN DE PREGUNTAS FRECUENTES (FAQ)
-   ========================================================================== */
-function initFAQAccordion() {
-  const faqItems = document.querySelectorAll('.faq-item');
-  faqItems.forEach(item => {
-    const questionBtn = item.querySelector('.faq-question');
-    const answer = item.querySelector('.faq-answer');
-    if (!questionBtn || !answer) return;
-
-    questionBtn.addEventListener('click', () => {
-      const isOpen = item.classList.contains('open');
-
-      // Cerrar otros
-      faqItems.forEach(other => {
-        other.classList.remove('open');
-        const otherAns = other.querySelector('.faq-answer');
-        if (otherAns) otherAns.style.maxHeight = null;
-      });
-
-      if (!isOpen) {
-        item.classList.add('open');
-        answer.style.maxHeight = answer.scrollHeight + 'px';
-      }
-    });
-  });
-}
-
-/* ==========================================================================
-   FORMULARIOS Y TOAST
-   ========================================================================== */
-function showToast(message, duration = 4000) {
-  const toast = document.getElementById('siteToast');
-  if (!toast) return;
-  toast.textContent = message;
-  toast.classList.add('show');
-  setTimeout(() => {
-    toast.classList.remove('show');
-  }, duration);
+/* --------------------------------------------------------------------------
+   Formularios, aviso y aparición
+   -------------------------------------------------------------------------- */
+function showToast(message, duration = 5000) {
+  const t = $('#siteToast');
+  if (!t) return;
+  t.textContent = message;
+  t.classList.add('is-shown');
+  setTimeout(() => t.classList.remove('is-shown'), duration);
 }
 
 function initForms() {
-  const contactForm = document.getElementById('contactForm');
-  const vocacionForm = document.getElementById('vocacionForm');
-
-  if (contactForm) {
-    contactForm.addEventListener('submit', (e) => {
+  const forms = {
+    contactForm: n => `Gracias, ${n}. Tu mensaje ha sido enviado a la secretaría del Vicariato de Bolivia.`,
+    vocacionForm: n => `Paz y bien, ${n}. El equipo de Pastoral Vocacional se contactará contigo para acompañar tu discernimiento.`
+  };
+  for (const [id, msg] of Object.entries(forms)) {
+    const f = document.getElementById(id);
+    if (!f) continue;
+    f.addEventListener('submit', e => {
       e.preventDefault();
-      const nombre = contactForm.querySelector('[name="nombre"]')?.value || 'Hermano/a';
-      showToast(`¡Gracias ${nombre}! Tu mensaje ha sido enviado a la secretaría del Vicariato de Bolivia.`);
-      contactForm.reset();
-    });
-  }
-
-  if (vocacionForm) {
-    vocacionForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const nombre = vocacionForm.querySelector('[name="nombre"]')?.value || 'Hermano/a';
-      showToast(`Paz y bien, ${nombre}. El equipo de Pastoral Vocacional se contactará contigo para acompañar tu discernimiento.`);
-      vocacionForm.reset();
+      showToast(msg(f.elements.nombre?.value.trim() || 'hermano/a'));
+      f.reset();
     });
   }
 }
 
-/* ==========================================================================
-   SCROLL REVEAL (IntersectionObserver)
-   ========================================================================== */
-function initScrollReveal() {
-  const elements = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.1 });
+function initReveal() {
+  const els = $$('.reveal');
+  if (!('IntersectionObserver' in window)) { els.forEach(el => el.classList.add('is-visible')); return; }
+  const io = new IntersectionObserver(entries => entries.forEach(en => {
+    if (en.isIntersecting) { en.target.classList.add('is-visible'); io.unobserve(en.target); }
+  }), { threshold: 0.15 });
+  els.forEach(el => io.observe(el));
+}
 
-    elements.forEach(el => observer.observe(el));
-  } else {
-    elements.forEach(el => el.classList.add('visible'));
+/* --------------------------------------------------------------------------
+   Piezas por página
+   -------------------------------------------------------------------------- */
+function newsCard(n) {
+  return `<article class="news-item">
+    ${media(n.thumb, n.title, '3x2')}
+    <p class="news-meta"><span class="cat">${escapeHtml(n.categoryLabel)}</span> · ${escapeHtml(longDate(n.date))} · ${escapeHtml(n.readTime)}</p>
+    <h3><button class="news-open" type="button" data-news-id="${n.id}">${escapeHtml(n.title)}</button></h3>
+    <p>${escapeHtml(n.excerpt)}</p>
+  </article>`;
+}
+
+function initQuoteCycle() {
+  const btn = $('#quoteNext'), text = $('#quoteText'), src = $('#quoteSource');
+  if (!btn || !DATA.quotes.length) return;
+  let i = 0;
+  btn.addEventListener('click', () => {
+    i = (i + 1) % DATA.quotes.length;
+    text.textContent = `«${DATA.quotes[i].text}»`;
+    src.textContent = DATA.quotes[i].source;
+  });
+}
+
+function placeCard(c) {
+  return `<article class="place">
+    ${media(c.image, c.name, '3x2')}
+    <div class="place-body">
+      <p class="place-city">${escapeHtml(c.city)}</p>
+      <h3>${escapeHtml(c.name)}</h3>
+      <p class="place-role">${escapeHtml(c.role)}</p>
+      <p>${escapeHtml(c.description)}</p>
+      ${communityFacts(c)}
+    </div>
+  </article>`;
+}
+
+const PAGE_INIT = {
+  inicio() {
+    const list = $('#homeNews');
+    if (list) list.innerHTML = DATA.news.slice(0, 3).map(newsCard).join('');
+    const map = $('#homeMap');
+    if (map) map.innerHTML = renderBoliviaMap(false, BASE);
+    initQuoteCycle();
+  },
+
+  presencia() {
+    const list = $('#presenceList'), mapBox = $('#presenceMap');
+    if (!list) return;
+    mapBox.innerHTML = renderBoliviaMap(true, BASE);
+    const valid = ['all', ...REGIONS.map(r => r.id)];
+
+    const apply = (filter, updateHash) => {
+      if (!valid.includes(filter)) filter = 'all';
+      list.innerHTML = REGIONS.filter(r => filter === 'all' || r.id === filter).map(r => `
+        <section class="region" id="${r.id}" aria-labelledby="region-${r.id}">
+          <h2 class="region-name rule" id="region-${r.id}">${r.name}</h2>
+          <div class="places">${DATA.communities.filter(c => c.dept === r.id).map(placeCard).join('')}</div>
+        </section>`).join('');
+      checkMedia(list);
+      $$('[data-filter]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filter === filter)));
+      $$('.map-pt', mapBox).forEach(p => p.setAttribute('aria-pressed', String(p.dataset.dept === filter)));
+      if (updateHash) history.replaceState(null, '', filter === 'all' ? location.pathname : `#${filter}`);
+    };
+
+    $$('[data-filter]').forEach(b => b.addEventListener('click', () => apply(b.dataset.filter, true)));
+    $$('.map-pt', mapBox).forEach(p => {
+      const go = () => apply(p.getAttribute('aria-pressed') === 'true' ? 'all' : p.dataset.dept, true);
+      p.addEventListener('click', go);
+      p.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+    });
+    apply(location.hash.slice(1) || 'all', false);
+  },
+
+  'quienes-somos'() {
+    const list = $('#saintsList');
+    if (list) list.innerHTML = DATA.saints.map(s => `
+      <li class="saint">
+        <h3><button class="news-open" type="button" data-saint-id="${s.id}">${escapeHtml(s.name)}</button></h3>
+        <p class="saint-title">${escapeHtml(s.title)}</p>
+        <p class="saint-feast">Fiesta: ${escapeHtml(s.feast)}</p>
+      </li>`).join('');
+    const cal = DATA.saints.find(s => s.id === 'fray-antonio-calancha');
+    const box = $('#calanchaText');
+    if (cal && box) box.innerHTML = `
+      <p class="lead">${escapeHtml(cal.title)}</p>
+      <p>${escapeHtml(cal.bio)}</p>
+      <blockquote class="quote"><p>«${escapeHtml(cal.quote)}»</p></blockquote>`;
+  },
+
+  'ser-agustino'() {
+    const box = $('#faqList');
+    if (!box) return;
+    box.innerHTML = DATA.faqs.map((f, i) => `
+      <div class="faq-item">
+        <h3><button class="faq-q" type="button" id="faq-q-${i}" aria-expanded="${i === 0}" aria-controls="faq-a-${i}">${escapeHtml(f.q)}${icon('caret-down')}</button></h3>
+        <div class="faq-a" id="faq-a-${i}" role="region" aria-labelledby="faq-q-${i}"${i === 0 ? '' : ' hidden'}><p>${escapeHtml(f.a)}</p></div>
+      </div>`).join('');
+    box.addEventListener('click', e => {
+      const q = e.target.closest('.faq-q');
+      if (!q) return;
+      const open = q.getAttribute('aria-expanded') !== 'true';
+      $$('.faq-q', box).forEach(o => { o.setAttribute('aria-expanded', 'false'); $('#' + o.getAttribute('aria-controls')).hidden = true; });
+      q.setAttribute('aria-expanded', String(open));
+      $('#' + q.getAttribute('aria-controls')).hidden = !open;
+    });
+  },
+
+  noticias() {
+    const list = $('#newsList'), empty = $('#newsEmpty'), search = $('#newsSearch');
+    if (!list) return;
+    let filter = 'all', query = '';
+    const render = () => {
+      const items = DATA.news.filter(n => (filter === 'all' || n.category === filter) &&
+        (!query || n.title.toLowerCase().includes(query) || n.excerpt.toLowerCase().includes(query)));
+      list.innerHTML = items.map(newsCard).join('');
+      empty.hidden = items.length > 0;
+      checkMedia(list);
+    };
+    $$('[data-news-filter]').forEach(b => b.addEventListener('click', () => {
+      filter = b.dataset.newsFilter;
+      $$('[data-news-filter]').forEach(o => o.setAttribute('aria-pressed', String(o === b)));
+      render();
+    }));
+    search.addEventListener('input', () => { query = search.value.trim().toLowerCase(); render(); });
+    render();
   }
-}
+};
 
-function escapeHtml(text) {
-  if (!text) return '';
-  return String(text)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#039;');
-}
+/* --------------------------------------------------------------------------
+   Arranque (los scripts van al final del body: el DOM ya existe)
+   -------------------------------------------------------------------------- */
+injectChrome();
+initLayers();
+initMenu();
+initSearch();
+initForms();
+PAGE_INIT[PAGE]?.();
+checkMedia();
+initReveal();

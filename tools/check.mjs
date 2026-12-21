@@ -18,7 +18,9 @@ for (const f of html) for (const m of read(f).matchAll(/data-ids="([^"]+)"/g)) m
 function checkHref(from, base, href) {
   if (/^(https?:|mailto:|tel:|javascript:)/.test(href) || href.includes('${') && !href.startsWith('${basePath}')) return;
   href = href.replace('${basePath}', '');
-  const [path, hash] = href.split('#');
+  if (href.startsWith('${')) return; // ruta construida en tiempo de ejecución; se valida como literal abajo
+  let [path, hash] = href.split('#');
+  if (hash?.includes('${')) hash = '';
   const target = path ? resolve(base, path) : from;
   if (path && !existsSync(target)) return errors.push(`${rel(from)}: enlace a archivo inexistente ${href}`);
   if (hash && target.endsWith('.html') && !ids.get(target)?.has(hash)) errors.push(`${rel(from)}: ancla inexistente ${href}`);
@@ -28,6 +30,8 @@ for (const f of [...html, ...js]) {
   const src = read(f);
   const base = f.endsWith('.js') ? root : dirname(f);
   for (const m of src.matchAll(/href="([^"]*)"/g)) if (m[1] && m[1] !== '#') checkHref(f, base, m[1]);
+  // rutas literales entre comillas en JS ('pages/x.html#y', 'index.html')
+  if (f.endsWith('.js')) for (const m of src.matchAll(/'((?:pages\/)?[\w-]+\.html(?:#[\w-]+)?)'/g)) checkHref(f, root, m[1]);
   if (/style="/.test(src)) errors.push(`${rel(f)}: contiene style="…" (${src.match(/style="/g).length})`);
   if (/onclick=/i.test(src)) errors.push(`${rel(f)}: contiene onclick`);
   for (const ch of ['📅', '⏱', '✔', '✕', '✓', '→']) if (src.includes(ch)) errors.push(`${rel(f)}: contiene símbolo ${ch}`);

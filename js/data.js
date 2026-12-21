@@ -29,6 +29,7 @@ const AGUSTINOS_DATA = {
     {
       id: "cbba-colegio",
       name: "Comunidad y Colegio San Agustín",
+      shortName: "Colegio San Agustín (Cochabamba)",
       city: "Cochabamba",
       dept: "cochabamba",
       role: "Educación y Vida Comunitaria",
@@ -37,11 +38,12 @@ const AGUSTINOS_DATA = {
       email: "info@sanagustin.edu.bo",
       schedule: "Misas: Domingos 8:30 y 19:00",
       description: "Fundado en 1954 por los frailes agustinos. Referente educativo nacional de excelencia integral y formación en valores cristianos agustinianos.",
-      image: "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=800&q=80"
+      image: "comunidad-colegio-cochabamba.jpg"
     },
     {
       id: "cbba-teologado",
       name: "Teologado Latinoamericano Fray Antonio de la Calancha",
+      shortName: "Teologado Fray Antonio (Cochabamba)",
       city: "Cochabamba (Tupuraya)",
       dept: "cochabamba",
       role: "Casa de Formación Superior y Teología",
@@ -50,11 +52,12 @@ const AGUSTINOS_DATA = {
       email: "teologado@agustinosbolivia.org",
       schedule: "Oración comunitaria y Laudes diarias: 06:45",
       description: "Centro de formación teológica y discernimiento para jóvenes frailes agustinos de Bolivia y países del Cono Sur.",
-      image: "https://images.unsplash.com/photo-1519491058849-c4ed9422df72?auto=format&fit=crop&w=800&q=80"
+      image: "comunidad-teologado-tupuraya.jpg"
     },
     {
       id: "lpz-san-nicolas",
       name: "Convento San Nicolás de Tolentino",
+      shortName: "Convento San Nicolás (La Paz)",
       city: "La Paz",
       dept: "la-paz",
       role: "Sede del Vicariato y Casa de Acogida",
@@ -63,11 +66,12 @@ const AGUSTINOS_DATA = {
       email: "vicariato@agustinosbolivia.org",
       schedule: "Misas: Martes a Sábados 12:00, Domingos 10:00 y 18:30",
       description: "Sede central de animación pastoral agustiniana en La Paz, vinculada a la histórica devoción a San Nicolás de Tolentino.",
-      image: "https://images.unsplash.com/photo-1548625361-16a798993264?auto=format&fit=crop&w=800&q=80"
+      image: "comunidad-san-nicolas-la-paz.jpg"
     },
     {
       id: "lpz-vander-vloodt",
       name: "Casa de Formación P. Tomás Van der Vloodt",
+      shortName: "Casa Tomás Van der Vloodt (La Paz)",
       city: "La Paz",
       dept: "la-paz",
       role: "Pastoral Vocacional y Pre-noviciado",
@@ -76,11 +80,12 @@ const AGUSTINOS_DATA = {
       email: "vocaciones@agustinosbolivia.org",
       schedule: "Encuentros de discernimiento primer fin de semana de cada mes",
       description: "Espacio fraterno para jóvenes bolivianos en etapa de discernimiento vocacional para la vida consagrada agustiniana.",
-      image: "https://images.unsplash.com/photo-1529070538774-1843cb3265df?auto=format&fit=crop&w=800&q=80"
+      image: "comunidad-casa-formacion-la-paz.jpg"
     },
     {
       id: "yungas-chirca",
       name: "Misión Histórica de Chirca y Sud Yungas",
+      shortName: "Misión de Yungas (Chirca)",
       city: "Chirca / Chulumani (Yungas)",
       dept: "yungas",
       role: "Pastoral Misionera Rural y Comunitaria",
@@ -89,11 +94,12 @@ const AGUSTINOS_DATA = {
       email: "misiones@agustinosbolivia.org",
       schedule: "Celebraciones dominicales en comunidades rurales",
       description: "Cuna de la presencia contemporánea agustiniana en Bolivia desde hace más de 90 años, atendiendo comunidades campesinas e interculturales.",
-      image: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80"
+      image: "comunidad-chirca-yungas.jpg"
     },
     {
       id: "scz-pastoral",
       name: "Pastoral Agustiniana del Oriente",
+      shortName: "Pastoral Santa Cruz",
       city: "Santa Cruz de la Sierra",
       dept: "santa-cruz",
       role: "Pastoral Juvenil y Universitaria",
@@ -102,7 +108,7 @@ const AGUSTINOS_DATA = {
       email: "santacruz@agustinosbolivia.org",
       schedule: "Grupos juveniles: Sábados 16:30",
       description: "Acompañamiento a jóvenes universitarios y familias inspirados en la búsqueda de la verdad y el carisma de San Agustín.",
-      image: "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=800&q=80"
+      image: "comunidad-santa-cruz.jpg"
     }
   ],
 
@@ -165,7 +171,7 @@ const AGUSTINOS_DATA = {
       categoryLabel: "Vicariato",
       date: "18 Oct 2026",
       readTime: "4 min de lectura",
-      thumb: "https://images.unsplash.com/photo-1544427920-c49ccfb85579?auto=format&fit=crop&w=800&q=80",
+      thumb: "noticia-90-anios.jpg",
       excerpt: "Con una solemne Eucaristía de acción de gracias en La Paz y Cochabamba, la comunidad agustiniana rememoró la llegada de los primeros frailes a los valles y Yungas bolivianos.",
       content: `Con profunda alegría y gratitud, el Vicariato de Bolivia de la Orden de San Agustín conmemoró más de nueve décadas de presencia activa ininterrumpida. La jornada comenzó con la celebración litúrgica presidida por el Vicario Regional, acompañado por la fraternidad de frailes, docentes del Colegio San Agustín, estudiantes del Teologado Latinoamericano y representantes de las pastorales de La Paz, Cochabamba y Yungas.
 
@@ -178,7 +184,7 @@ Durante la homilía se recordó con especial cariño a los primeros misioneros q
       categoryLabel: "Educación",
       date: "12 Oct 2026",
       readTime: "3 min de lectura",
-      thumb: "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=80",
+      thumb: "noticia-aula-ciencias.jpg",
       excerpt: "El emblemático colegio cochabambino refuerza su proyecto pedagógico integrando robótica, ciencias experimentales y formación ética con sello agustiniano.",
       content: `El Colegio San Agustín de Cochabamba, reconocido como uno de los centros educativos más destacados de Bolivia, dio un paso clave en su propuesta formativa con la bendición y apertura de sus nuevos laboratorios de Ciencias y Tecnología Agustiniana.
 
@@ -191,7 +197,7 @@ El proyecto busca que los estudiantes no solo alcancen la vanguardia académica 
       categoryLabel: "Vocaciones",
       date: "04 Oct 2026",
       readTime: "5 min de lectura",
-      thumb: "https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=800&q=80",
+      thumb: "noticia-jornada-vocacional.jpg",
       excerpt: "Jóvenes de diferentes ciudades de Bolivia se reunieron en la Casa de Formación P. Tomás Van der Vloodt para reflexionar sobre el llamado a la vida consagrada.",
       content: `Bajo el lema 'Cor Inquietum: Escucha la voz de tu corazón', la Pastoral Vocacional Agustiniana recibió a más de 35 jóvenes de La Paz, Oruro, Cochabamba y Santa Cruz. El encuentro combinó momentos de silencio y adoración eucarística con talleres de vida fraterna, deporte y diálogo con frailes de diversas edades.
 
@@ -204,7 +210,7 @@ Los participantes profundizaron en el itinerario de San Agustín, reflexionando 
       categoryLabel: "Pastoral Social",
       date: "28 Sep 2026",
       readTime: "4 min de lectura",
-      thumb: "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=800&q=80",
+      thumb: "noticia-yungas-apoyo.jpg",
       excerpt: "Voluntarios y frailes entregaron kits escolares y brindaron atención en comunidades rurales de Chirca y Sud Yungas.",
       content: `En fidelidad al espíritu de caridad de San Nicolás de Tolentino y San Juan de Sahagún, la delegación de Pastoral Social del Vicariato recorrió varias comunidades campesinas de Sud Yungas.
 
@@ -217,7 +223,7 @@ Además del apoyo material con material didáctico para niños de escuelas rural
       categoryLabel: "Cultura y Fe",
       date: "19 Sep 2026",
       readTime: "3 min de lectura",
-      thumb: "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=800&q=80",
+      thumb: "noticia-conferencias-interioridad.jpg",
       excerpt: "Destacados teólogos abordan la relevancia del pensamiento agustiniano ante la sobreestimulación digital y la búsqueda de paz interior.",
       content: `El Teologado Agustino de Tupuraya (Cochabamba) abrió sus puertas para el seminario abierto 'Vuelve a tu interior: San Agustín para el siglo XXI'. 
 
@@ -230,7 +236,7 @@ Durante las ponencias se analizó cómo la práctica de la interioridad agustini
       categoryLabel: "Juventud",
       date: "08 Sep 2026",
       readTime: "3 min de lectura",
-      thumb: "https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=800&q=80",
+      thumb: "noticia-campamento-juvenil.jpg",
       excerpt: "Grupos juveniles de parroquias y colegios agustinianos compartirán 3 días de fraternidad, oración y servicio solidario.",
       content: `Con entusiasmo se iniciaron las inscripciones para el Campamento Agustiniano Juvenil 2026. Frailes y animadores laicos preparan una experiencia vivencial de comunidad cristiana donde la música, el servicio a los más necesitados y el encuentro con Cristo serán los ejes centrales.`
     }

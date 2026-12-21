@@ -1,28 +1,35 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="no-js">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Qué hacemos — Agustinos Bolivia | Educación, Pastoral y Misiones</title>
   <meta name="description" content="Conoce la labor educativa del Colegio San Agustín de Cochabamba, el Teologado Latinoamericano y nuestras obras pastorales y misioneras en Bolivia.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_BO">
+  <meta property="og:site_name" content="Agustinos Bolivia">
+  <meta property="og:title" content="Qué hacemos — Agustinos Bolivia | Educación, Pastoral y Misiones">
+  <meta property="og:description" content="Conoce la labor educativa del Colegio San Agustín de Cochabamba, el Teologado Latinoamericano y nuestras obras pastorales y misioneras en Bolivia.">
+  <meta property="og:image" content="../assets/img/hero-comunidad.jpg">
+  <meta name="theme-color" content="#96192E">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
 
-  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Libre+Franklin:wght@400;500;600&display=swap" rel="stylesheet">
 
-  <!-- Hojas de Estilo -->
   <link rel="stylesheet" href="../css/variables.css">
   <link rel="stylesheet" href="../css/layout.css">
   <link rel="stylesheet" href="../css/components.css">
   <link rel="stylesheet" href="../css/pages.css">
 </head>
-<body>
+<body data-page="que-hacemos" data-base="../">
 
   <!-- Contenedor del Encabezado Institucional Dinámico -->
   <div id="headerPlaceholder"></div>
 
-  <main>
+  <main id="main">
     <!-- Page Hero -->
     <section class="page-hero">
       <div class="page-hero-bg" style="background-image: url('https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1920&q=80');"></div>
@@ -187,15 +194,8 @@
   <!-- Contenedor del Pie de Página y Modales Dinámicos -->
   <div id="footerPlaceholder"></div>
   <div id="modalsPlaceholder"></div>
-
-  <!-- Scripts Modulares -->
   <script src="../js/data.js"></script>
   <script src="../js/components.js"></script>
   <script src="../js/main.js"></script>
-  <script>
-    document.getElementById('headerPlaceholder').innerHTML = renderInstitutionalHeader('que-hacemos', '../');
-    document.getElementById('footerPlaceholder').innerHTML = renderInstitutionalFooter('../');
-    document.getElementById('modalsPlaceholder').innerHTML = renderModalsAndOverlays();
-  </script>
 </body>
 </html>
