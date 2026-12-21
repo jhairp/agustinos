@@ -98,7 +98,7 @@ function renderInstitutionalHeader(activePage = 'inicio', basePath = '') {
   const brand = `
     <a class="brand" href="${basePath}index.html">
       <img class="brand-mark" src="${basePath}assets/img/logo-128.png" srcset="${basePath}assets/img/logo-256.png 2x" width="48" height="48" alt="">
-      <span><span class="brand-name">Agustinos</span><span class="brand-sub">Vicariato de Bolivia · O.S.A.</span></span>
+      <span><span class="brand-name">Agustinos</span><span class="brand-sub">Vicariato de Bolivia<span class="hide-sm"> · O.S.A.</span></span></span>
     </a>`;
 
   return `

@@ -9,7 +9,8 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const [target, widthsArg = '1440', ...rest] = process.argv.slice(2);
-const click = rest.find(a => a.startsWith('--click='))?.slice(8);
+const opt = k => rest.find(a => a.startsWith(`--${k}=`))?.split('=').slice(1).join('=');
+const click = opt('click'), y0 = Number(opt('y') || 0), hMax = Number(opt('h') || 16000);
 const [file, hash] = target.split('#');
 const url = pathToFileURL(join(root, file)).href + (hash ? `#${hash}` : '');
 const outDir = join(root, '.superpowers', 'shots');
@@ -40,12 +41,14 @@ for (const w of widthsArg.split(',').map(Number)) {
   await send('Emulation.setDeviceMetricsOverride', { width: w, height: 900, deviceScaleFactor: 1, mobile: w < 700 });
   await send('Page.navigate', { url });
   await sleep(2500);
+  await evaluate(`document.querySelectorAll('.reveal').forEach(e => e.classList.add('is-visible'))`);
+  await sleep(800);
   if (click) { await evaluate(`document.querySelector(${JSON.stringify(click)})?.click()`); await sleep(500); }
   const info = await evaluate(`JSON.stringify({ sw: document.documentElement.scrollWidth, h: document.documentElement.scrollHeight,
     over: [...document.querySelectorAll('body *')].filter(e => e.getBoundingClientRect().right > innerWidth + 1 && getComputedStyle(e).position !== 'fixed').slice(0, 5).map(e => e.tagName + '.' + e.className).join(' | ') })`);
   const { sw, h, over } = JSON.parse(info);
-  const shot = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: !click, clip: { x: 0, y: 0, width: w, height: click ? 900 : Math.min(h, 16000), scale: 1 } });
-  const name = `${basename(file, '.html')}${hash ? '-' + hash : ''}${click ? '-click' : ''}-${w}.png`;
+  const shot = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: !click, clip: { x: 0, y: y0, width: w, height: click ? 900 : Math.min(h - y0, hMax), scale: 1 } });
+  const name = `${basename(file, '.html')}${hash ? '-' + hash : ''}${click ? '-click' : ''}${y0 ? '-y' + y0 : ''}-${w}.png`;
   writeFileSync(join(outDir, name), Buffer.from(shot.result.data, 'base64'));
   console.log(`${name}  ancho=${w} scrollWidth=${sw} alto=${h}${sw > w ? '  DESBORDE: ' + over : ''}`);
 }

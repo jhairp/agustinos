@@ -274,6 +274,12 @@ const PAGE_INIT = {
     if (list) list.innerHTML = DATA.news.slice(0, 3).map(newsCard).join('');
     const map = $('#homeMap');
     if (map) map.innerHTML = renderBoliviaMap(false, BASE);
+    const regions = $('#homeRegions');
+    if (regions) regions.innerHTML = REGIONS.map(r => `
+      <li><a href="${BASE}pages/presencia.html#${r.id}">
+        <span class="region-list-name">${r.name}</span>
+        <span class="region-list-works">${DATA.communities.filter(c => c.dept === r.id).map(c => escapeHtml(c.name)).join('<br>')}</span>
+      </a></li>`).join('');
     initQuoteCycle();
   },
 

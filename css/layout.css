@@ -236,3 +236,5 @@ em, cite { font-style: italic; }
   margin-top: clamp(3rem, 6vw, 4.5rem); padding-block: 1.5rem;
   border-top: 1px solid rgba(255, 255, 255, 0.18); font-size: var(--fs-xs);
 }
+.brand-sub { white-space: nowrap; }
+@media (max-width: 420px) { .hide-sm { display: none; } }
