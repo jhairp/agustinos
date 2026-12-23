@@ -5,7 +5,7 @@ Decisión del 21-12-2026: en esta fase solo se rediseña y **la información del
 ## Antes de publicar
 
 - **Los formularios todavía no envían nada.** Contacto y Vocaciones muestran «tu mensaje ha sido enviado», pero el sitio es estático y los datos se pierden. Ya era así antes del rediseño. Hay que conectarlos a un servicio de formularios o a un correo.
-- **Fotos:** faltan las 5 fotos reales de las comunidades (ver «Fotos reales necesarias»). Hasta que se guarden en `assets/img/`, los visitantes ven un recuadro con el nombre del archivo en Presencia. Las otras 20 imágenes ya están: son de ambiente, generadas con IA.
+- **Fotos:** faltan las 5 fotos reales de las comunidades (ver «Fotos reales necesarias»). Hasta que se guarden en `assets/img/`, los visitantes ven un recuadro con el nombre del archivo en Presencia. Las otras 23 imágenes ya están: son de ambiente, generadas con IA.
 - **Vista previa al compartir (Open Graph):** `og:image` necesita la dirección completa (`https://dominio/assets/img/hero-comunidad.jpg`). Cambiarla en las 7 páginas cuando se conozca el dominio.
 
 ## Datos por confirmar

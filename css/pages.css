@@ -139,13 +139,18 @@
 /* ==========================================================================
    Quiénes somos
    ========================================================================== */
-.tenets { counter-reset: tenet; }
-.tenets li { counter-increment: tenet; display: grid; grid-template-columns: 3rem 1fr; padding-block: 2rem; border-top: var(--rule); }
-.tenets li:first-child { padding-top: 0; border-top: 0; }
-.tenets li > * { grid-column: 2; }
-.tenets li::before { content: counter(tenet); grid-row: 1 / 4; font-family: var(--font-display); font-size: var(--fs-h2); line-height: 1; color: var(--rojo); }
-.tenets .tenet-motto { font-family: var(--font-serif); font-style: italic; color: var(--rojo); margin-block: 0.35rem 0.9rem; }
-.tenets p { margin-top: 0; }
+.tenets { counter-reset: tenet; display: grid; gap: clamp(3rem, 6vw, 5rem); }
+.tenets > li { counter-increment: tenet; display: grid; gap: 1.5rem calc(var(--gap) * 2.5); align-items: center; }
+.tenet { display: grid; grid-template-columns: 3rem 1fr; }
+.tenet > * { grid-column: 2; }
+.tenet::before { content: counter(tenet); grid-row: 1 / 4; font-family: var(--font-display); font-size: var(--fs-h2); line-height: 1; color: var(--rojo); }
+.tenet .tenet-motto { font-family: var(--font-serif); font-style: italic; color: var(--rojo); margin-block: 0.35rem 0.9rem; }
+.tenet p { margin-top: 0; }
+@media (min-width: 800px) {
+  .tenets > li { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
+  .tenets > li:nth-child(even) { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
+  .tenets > li:nth-child(even) .media { order: 2; }
+}
 
 @media (min-width: 900px) {
   .timeline--wide { border-left: 0; margin-left: 0; }
