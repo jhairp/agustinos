@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Noticias y Actualidad — Agustinos Bolivia | Orden de San Agustín</title>
+  <title>Noticias — Agustinos Bolivia | Orden de San Agustín</title>
   <meta name="description" content="Portal de noticias, comunicados institucionales y crónicas pastorales del Vicariato de Bolivia de la Orden de San Agustín.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_BO">
   <meta property="og:site_name" content="Agustinos Bolivia">
-  <meta property="og:title" content="Noticias y Actualidad — Agustinos Bolivia | Orden de San Agustín">
+  <meta property="og:title" content="Noticias — Agustinos Bolivia | Orden de San Agustín">
   <meta property="og:description" content="Portal de noticias, comunicados institucionales y crónicas pastorales del Vicariato de Bolivia de la Orden de San Agustín.">
   <meta property="og:image" content="../assets/img/hero-comunidad.jpg">
   <meta name="theme-color" content="#96192E">
@@ -25,61 +25,42 @@
   <link rel="stylesheet" href="../css/pages.css">
 </head>
 <body data-page="noticias" data-base="../">
-
-  <!-- Contenedor del Encabezado Institucional Dinámico -->
   <div id="headerPlaceholder"></div>
 
   <main id="main">
-    <!-- Page Hero -->
-    <section class="page-hero">
-      <div class="page-hero-bg" style="background-image: url('https://images.unsplash.com/photo-1544427920-c49ccfb85579?auto=format&fit=crop&w=1920&q=80');"></div>
-      <div class="page-hero-overlay"></div>
-      <div class="container page-hero-content">
-        <div class="breadcrumb">
-          <a href="../index.html" style="color: rgba(255,255,255,0.7);">Inicio</a> / <span>Noticias</span>
-        </div>
-        <h1 class="page-hero-title">Noticias y Actualidad</h1>
-        <p class="page-hero-lead">
-          Crónicas de nuestras comunidades, celebraciones litúrgicas, vida escolar en Cochabamba y misiones pastorales en todo el territorio boliviano.
-        </p>
-      </div>
-    </section>
-
-    <!-- Filtros y Buscador de Noticias -->
-    <section class="section-padding bg-alt">
+    <header class="page-head">
       <div class="container">
-        <div class="news-filter-box reveal">
-          <div class="filter-tabs" id="pageNewsFilterTabs" style="margin-bottom: 0;">
-            <button class="filter-tab active" data-filter="all">Todas</button>
-            <button class="filter-tab" data-filter="vicariato">Vicariato</button>
-            <button class="filter-tab" data-filter="educacion">Educación</button>
-            <button class="filter-tab" data-filter="vocaciones">Vocaciones</button>
-            <button class="filter-tab" data-filter="pastoral">Pastoral</button>
-          </div>
+        <nav class="breadcrumbs" aria-label="Migas de pan"><a href="../index.html">Inicio</a><span aria-hidden="true">/</span><span aria-current="page">Noticias</span></nav>
+        <h1>Noticias</h1>
+        <p class="lead">Crónicas de nuestras comunidades, celebraciones litúrgicas, vida escolar en Cochabamba y misiones pastorales en todo el territorio boliviano.</p>
+      </div>
+    </header>
 
-          <div class="news-search-wrap">
-            <input type="text" id="newsLiveSearch" placeholder="Buscar por palabra clave..." class="form-control" style="padding-left: 2.6rem;">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="position: absolute; left: 0.9rem; top: 50%; transform: translateY(-50%); color: var(--clr-text-light); pointer-events: none;">
-              <circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/>
-            </svg>
+    <section class="section section--after-head" aria-labelledby="publicaciones-title">
+      <div class="container">
+        <h2 id="publicaciones-title" class="visually-hidden">Publicaciones</h2>
+        <div class="news-tools">
+          <div class="filters" role="group" aria-label="Filtrar noticias por tema">
+            <button class="filter" type="button" data-news-filter="all" aria-pressed="true">Todas</button>
+            <button class="filter" type="button" data-news-filter="vicariato" aria-pressed="false">Vicariato</button>
+            <button class="filter" type="button" data-news-filter="educacion" aria-pressed="false">Educación</button>
+            <button class="filter" type="button" data-news-filter="vocaciones" aria-pressed="false">Vocaciones</button>
+            <button class="filter" type="button" data-news-filter="pastoral" aria-pressed="false">Pastoral</button>
+          </div>
+          <div class="field news-search">
+            <label class="visually-hidden" for="newsSearch">Buscar noticias</label>
+            <input type="search" id="newsSearch" placeholder="Buscar por palabra clave" autocomplete="off">
           </div>
         </div>
-
-        <!-- Grid de Noticias -->
-        <div class="news-grid" id="allNewsGrid">
-          <!-- Inyectado dinámicamente -->
-        </div>
-
-        <!-- Mensaje de no resultados -->
-        <div id="noNewsFound" style="display: none; padding: 4rem 1.5rem; text-align: center; color: var(--clr-text-muted);">
-          <h3 style="font-size: 1.6rem; color: var(--clr-navy); margin-bottom: 0.5rem;">No se encontraron noticias</h3>
-          <p>Intenta con otros términos o selecciona una categoría diferente.</p>
+        <div class="news-grid" id="newsList"></div>
+        <div class="news-empty" id="newsEmpty" role="status" hidden>
+          <h3>No se encontraron noticias</h3>
+          <p class="muted">Intenta con otros términos o selecciona una categoría diferente.</p>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Contenedor del Pie de Página y Modales Dinámicos -->
   <div id="footerPlaceholder"></div>
   <div id="modalsPlaceholder"></div>
   <script src="../js/data.js"></script>

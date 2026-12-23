@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Presencia en Bolivia — Agustinos Bolivia | Orden de San Agustín</title>
+  <meta name="description" content="Comunidades, colegio, casas de formación, parroquias y misiones de la Orden de San Agustín en La Paz, los Yungas, Cochabamba y Santa Cruz: direcciones, horarios y contactos.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_BO">
+  <meta property="og:site_name" content="Agustinos Bolivia">
+  <meta property="og:title" content="Presencia en Bolivia — Agustinos Bolivia | Orden de San Agustín">
+  <meta property="og:description" content="Comunidades, colegio, casas de formación, parroquias y misiones de la Orden de San Agustín en La Paz, los Yungas, Cochabamba y Santa Cruz: direcciones, horarios y contactos.">
+  <meta property="og:image" content="../assets/img/hero-comunidad.jpg">
+  <meta name="theme-color" content="#96192E">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Libre+Franklin:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/pages.css">
+</head>
+<body data-page="presencia" data-base="../">
+  <div id="headerPlaceholder"></div>
+
+  <main id="main">
+    <header class="page-head">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Migas de pan"><a href="../index.html">Inicio</a><span aria-hidden="true">/</span><span aria-current="page">Presencia en Bolivia</span></nav>
+        <h1>Presencia en Bolivia</h1>
+        <p class="lead">Conoce las sedes, colegios, templos y centros formativos del Vicariato de Bolivia: dónde están, a qué se dedican y cómo contactarlos.</p>
+      </div>
+      <div class="container">
+        <figure class="media media--21x9">
+          <img src="../assets/img/cabecera-presencia.jpg" alt="Vista panorámica de un valle andino con una ciudad al fondo" width="2400" height="1030" fetchpriority="high">
+          <figcaption class="media-ph" aria-hidden="true">cabecera-presencia.jpg</figcaption>
+        </figure>
+      </div>
+    </header>
+
+    <section class="section" id="estructura" aria-labelledby="estructura-title">
+      <div class="container sidehead">
+        <div>
+          <h2 id="estructura-title" class="rule">Estructura del Vicariato</h2>
+        </div>
+        <div>
+          <p class="lead">Orgánicamente, el Vicariato de Bolivia se vincula y colabora estrechamente con la Provincia Agustiniana de Chile y la Curia General en Roma, manteniendo unidad espiritual con la Orden de San Agustín en los cinco continentes.</p>
+          <dl class="structure" id="structureList"></dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--bone" id="comunidades" aria-labelledby="comunidades-title">
+      <div class="container presence">
+        <div class="presence-aside">
+          <h2 id="comunidades-title" class="rule">Comunidades y obras</h2>
+          <p class="muted">Selecciona un lugar en el mapa o un departamento para ver sus casas, colegios y obras pastorales.</p>
+          <div class="presence-map" id="presenceMap"></div>
+          <p class="map-note">Mapa esquemático, no a escala.</p>
+          <div class="filters" role="group" aria-label="Filtrar por departamento">
+            <button class="filter" type="button" data-filter="all" aria-pressed="true">Todas</button>
+            <button class="filter" type="button" data-filter="la-paz" aria-pressed="false">La Paz</button>
+            <button class="filter" type="button" data-filter="yungas" aria-pressed="false">Yungas</button>
+            <button class="filter" type="button" data-filter="cochabamba" aria-pressed="false">Cochabamba</button>
+            <button class="filter" type="button" data-filter="santa-cruz" aria-pressed="false">Santa Cruz</button>
+          </div>
+        </div>
+        <div class="presence-list" id="presenceList" data-ids="la-paz yungas cochabamba santa-cruz"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="footerPlaceholder"></div>
+  <div id="modalsPlaceholder"></div>
+  <script src="../js/data.js"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

@@ -33,7 +33,6 @@ a:hover { color: var(--rojo-oscuro); }
 
 :focus-visible { outline: 2px solid var(--rojo); outline-offset: 3px; }
 .section--red :focus-visible,
-.section--dark :focus-visible,
 .site-footer :focus-visible,
 .hero :focus-visible { outline-color: var(--blanco); }
 
@@ -65,14 +64,13 @@ em, cite { font-style: italic; }
 
 .lead { font-size: var(--fs-lead); line-height: 1.55; color: var(--tinta); }
 .muted { color: var(--gris); }
-.small { font-size: var(--fs-sm); }
 
 /* Línea roja corta, eco del trazo del logo */
 .rule::before {
   content: ""; display: block; width: 2.5rem; height: 2px;
   background: var(--rojo); margin-bottom: 1.25rem;
 }
-.section--red .rule::before, .section--dark .rule::before { background: var(--blanco); }
+.section--red .rule::before { background: var(--blanco); }
 
 /* Capitular para párrafos de apertura */
 .dropcap::first-letter {
@@ -80,26 +78,17 @@ em, cite { font-style: italic; }
   float: left; font-size: 3.6em; line-height: 0.82; padding: 0.06em 0.1em 0 0;
 }
 
-/* Rótulo pequeño (usar como mucho en 2 lugares) */
-.section-eyebrow {
-  display: block; font-size: var(--fs-xs); font-weight: 600;
-  letter-spacing: 0.14em; text-transform: uppercase; color: var(--rojo); margin-bottom: 1rem;
-}
-
 /* ==========================================================================
    Estructura
    ========================================================================== */
 .container { width: 100%; max-width: var(--max); margin-inline: auto; padding-inline: var(--gutter); }
-.container--narrow { max-width: 860px; }
 
 .section { padding-block: var(--section); }
-.section--tight { padding-block: calc(var(--section) * 0.6); }
 .section--bone { background: var(--hueso); }
 .section--tint { background: var(--rojo-tinte); }
 .section--red { background: var(--rojo); color: var(--blanco); }
-.section--dark { background: var(--rojo-oscuro); color: var(--blanco); }
-.section--red :is(h2, h3, h4), .section--dark :is(h2, h3, h4) { color: var(--blanco); }
-.section--red p, .section--dark p { color: var(--texto-sobre-rojo); }
+.section--red :is(h2, h3, h4) { color: var(--blanco); }
+.section--red p { color: var(--texto-sobre-rojo); }
 .section + .section:not([class*="section--"]) { border-top: var(--rule); }
 
 /* Encabezado lateral: título en el margen, texto a la derecha */
@@ -236,5 +225,5 @@ em, cite { font-style: italic; }
   margin-top: clamp(3rem, 6vw, 4.5rem); padding-block: 1.5rem;
   border-top: 1px solid rgba(255, 255, 255, 0.18); font-size: var(--fs-xs);
 }
-.brand-sub { white-space: nowrap; }
+.brand-sub, .nowrap { white-space: nowrap; }
 @media (max-width: 420px) { .hide-sm { display: none; } }

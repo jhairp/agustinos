@@ -68,8 +68,8 @@ const NAV = [
 const SEDE = {
   name: 'Convento San Nicolás de Tolentino',
   address: 'Calle Mercado y Ayacucho, La Paz, Bolivia',
-  phones: '+591 (2) 231-1580 / +591 (4) 425-4550',
-  phoneHref: '+59122311580',
+  phone: '+591 63432620',
+  phoneHref: '+59163432620',
   email: 'vicariato@agustinosbolivia.org'
 };
 
@@ -121,7 +121,7 @@ function renderInstitutionalHeader(activePage = 'inicio', basePath = '') {
       <nav class="container menu-body" aria-label="Principal (móvil)">
         <ul class="menu-list">${mobile}</ul>
         <div class="menu-foot">
-          <a href="tel:${SEDE.phoneHref}">+591 (2) 231-1580</a>
+          <a href="tel:${SEDE.phoneHref}">${SEDE.phone}</a>
           <a href="mailto:${SEDE.email}">${SEDE.email}</a>
         </div>
       </nav>
@@ -163,7 +163,7 @@ function renderInstitutionalFooter(basePath = '') {
           <h2 class="footer-title">Sede central</h2>
           <ul class="footer-contact">
             <li>${icon('pin')}<span>${SEDE.name}<br>${SEDE.address}</span></li>
-            <li>${icon('phone')}<span>${SEDE.phones}</span></li>
+            <li>${icon('phone')}<a class="nowrap" href="tel:${SEDE.phoneHref}">${SEDE.phone}</a></li>
             <li>${icon('envelope')}<a href="mailto:${SEDE.email}">${SEDE.email}</a></li>
           </ul>
         </div>
@@ -205,7 +205,7 @@ function renderModalsAndOverlays() {
 const REGIONS = [
   { id: 'la-paz', name: 'La Paz', x: 55, y: 210, lx: 47, ly: 236, anchor: 'middle' },
   { id: 'yungas', name: 'Yungas', x: 76, y: 200, lx: 86, ly: 188, anchor: 'start' },
-  { id: 'cochabamba', name: 'Cochabamba', x: 115, y: 237, lx: 127, ly: 242, anchor: 'start' },
+  { id: 'cochabamba', name: 'Cochabamba', x: 115, y: 237, lx: 115, ly: 263, anchor: 'middle' },
   { id: 'santa-cruz', name: 'Santa Cruz', x: 205, y: 248, lx: 217, ly: 253, anchor: 'start' }
 ];
 const BOLIVIA_PATH = 'M12 43L39 48L84 27L138 6L141 39L171 84L216 105L270 120L288 132L294 168L351 204L348 234L372 258L357 309L327 294L249 303L231 333L222 381L183 375L168 399L150 378L129 378L111 369L84 399L63 399L54 354L39 327L30 285L15 243L30 204L18 174L36 147L33 105L39 90Z';

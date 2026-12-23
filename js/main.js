@@ -32,6 +32,12 @@ function longDate(d) {
   return month ? `${Number(m[1])} de ${month} de ${m[3]}` : d;
 }
 
+// Para buscar sin que importen mayúsculas ni tildes: "educacion" encuentra "Educación"
+const plain = text => String(text).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+// "28 de Agosto" lleva el prefijo "Fiesta:"; "Memoria Histórica" se muestra tal cual
+const feastLabel = feast => (/^\d/.test(feast) ? `Fiesta: ${feast}` : feast);
+
 const telHref = phone => String(phone).replace(/[^\d+]/g, '');
 
 /* --------------------------------------------------------------------------
@@ -120,7 +126,7 @@ function openSaintModal(id) {
   const s = DATA.saints.find(x => x.id === id);
   if (!s) return;
   showContent(`
-    <p class="news-meta">Fiesta: ${escapeHtml(s.feast)}</p>
+    <p class="news-meta">${escapeHtml(feastLabel(s.feast))}</p>
     <h2 id="contentTitle">${escapeHtml(s.name)}</h2>
     <p class="lead">${escapeHtml(s.title)}</p>
     <blockquote class="quote"><p>«${escapeHtml(s.quote)}»</p></blockquote>
@@ -177,9 +183,9 @@ function initSearch() {
 
   let matches = [];
   input.addEventListener('input', () => {
-    const q = input.value.trim().toLowerCase();
+    const q = plain(input.value.trim());
     if (q.length < 2) { results.innerHTML = hint; return; }
-    const has = (...fields) => fields.some(f => String(f).toLowerCase().includes(q));
+    const has = (...fields) => fields.some(f => plain(f).includes(q));
     matches = [
       ...DATA.communities.filter(c => has(c.name, c.city, c.description)).map(c => ({ type: 'Comunidad', title: c.name, sub: `${c.city} — ${c.role}`, run: () => openCommunityModal(c) })),
       ...DATA.news.filter(n => has(n.title, n.excerpt, n.categoryLabel)).map(n => ({ type: 'Noticia', title: n.title, sub: `${longDate(n.date)} — ${n.categoryLabel}`, run: () => openNewsModal(n.id) })),
@@ -187,7 +193,7 @@ function initSearch() {
     ];
     results.innerHTML = matches.length
       ? matches.map((m, i) => `<button class="search-result" type="button" data-i="${i}"><span><span class="search-title">${escapeHtml(m.title)}</span><span class="search-sub">${escapeHtml(m.sub)}</span></span><span class="search-type">${m.type}</span></button>`).join('')
-      : `<p class="search-hint">No hay resultados para «${escapeHtml(q)}». Prueba con el nombre de una ciudad o de una comunidad.</p>`;
+      : `<p class="search-hint">No hay resultados para «${escapeHtml(input.value.trim())}». Prueba con el nombre de una ciudad o de una comunidad.</p>`;
   });
 
   results.addEventListener('click', e => {
@@ -235,12 +241,14 @@ function initReveal() {
 /* --------------------------------------------------------------------------
    Piezas por página
    -------------------------------------------------------------------------- */
-function newsCard(n) {
-  return `<article class="news-item">
+function newsCard(n, lead = false) {
+  return `<article class="news-item${lead ? ' news-item--lead' : ''}">
     ${media(n.thumb, n.title, '3x2')}
+    <div>
     <p class="news-meta"><span class="cat">${escapeHtml(n.categoryLabel)}</span> · ${escapeHtml(longDate(n.date))} · ${escapeHtml(n.readTime)}</p>
     <h3><button class="news-open" type="button" data-news-id="${n.id}">${escapeHtml(n.title)}</button></h3>
     <p>${escapeHtml(n.excerpt)}</p>
+    </div>
   </article>`;
 }
 
@@ -271,7 +279,7 @@ function placeCard(c) {
 const PAGE_INIT = {
   inicio() {
     const list = $('#homeNews');
-    if (list) list.innerHTML = DATA.news.slice(0, 3).map(newsCard).join('');
+    if (list) list.innerHTML = DATA.news.slice(0, 3).map(n => newsCard(n)).join('');
     const map = $('#homeMap');
     if (map) map.innerHTML = renderBoliviaMap(false, BASE);
     const regions = $('#homeRegions');
@@ -287,6 +295,9 @@ const PAGE_INIT = {
     const list = $('#presenceList'), mapBox = $('#presenceMap');
     if (!list) return;
     mapBox.innerHTML = renderBoliviaMap(true, BASE);
+    const structure = $('#structureList');
+    if (structure) structure.innerHTML = DATA.communities.map(c => `
+      <div><dt>${escapeHtml(c.role)}</dt><dd><a href="#${c.dept}" data-jump="${c.dept}">${escapeHtml(c.name)}</a><span>${escapeHtml(c.city)}</span></dd></div>`).join('');
     const valid = ['all', ...REGIONS.map(r => r.id)];
 
     const apply = (filter, updateHash) => {
@@ -303,12 +314,28 @@ const PAGE_INIT = {
     };
 
     $$('[data-filter]').forEach(b => b.addEventListener('click', () => apply(b.dataset.filter, true)));
+    $$('[data-jump]').forEach(a => a.addEventListener('click', e => {
+      e.preventDefault();
+      apply(a.dataset.jump, true);
+      $('#comunidades').scrollIntoView();
+    }));
     $$('.map-pt', mapBox).forEach(p => {
       const go = () => apply(p.getAttribute('aria-pressed') === 'true' ? 'all' : p.dataset.dept, true);
       p.addEventListener('click', go);
       p.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
     });
     apply(location.hash.slice(1) || 'all', false);
+    // Al llegar con #region, recolocar cuando ya cargaron fuentes y fotos
+    window.addEventListener('load', () => {
+      if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+    });
+    // Enlaces del footer a otra región estando ya en esta página
+    window.addEventListener('hashchange', () => {
+      const dept = location.hash.slice(1);
+      if (!REGIONS.some(r => r.id === dept)) return;
+      apply(dept, false);
+      document.getElementById(dept).scrollIntoView();
+    });
   },
 
   'quienes-somos'() {
@@ -317,7 +344,7 @@ const PAGE_INIT = {
       <li class="saint">
         <h3><button class="news-open" type="button" data-saint-id="${s.id}">${escapeHtml(s.name)}</button></h3>
         <p class="saint-title">${escapeHtml(s.title)}</p>
-        <p class="saint-feast">Fiesta: ${escapeHtml(s.feast)}</p>
+        <p class="saint-feast">${escapeHtml(feastLabel(s.feast))}</p>
       </li>`).join('');
     const cal = DATA.saints.find(s => s.id === 'fray-antonio-calancha');
     const box = $('#calanchaText');
@@ -351,8 +378,11 @@ const PAGE_INIT = {
     let filter = 'all', query = '';
     const render = () => {
       const items = DATA.news.filter(n => (filter === 'all' || n.category === filter) &&
-        (!query || n.title.toLowerCase().includes(query) || n.excerpt.toLowerCase().includes(query)));
-      list.innerHTML = items.map(newsCard).join('');
+        (!query || plain(n.title).includes(query) || plain(n.excerpt).includes(query)));
+      // La más reciente va destacada solo en la vista completa, sin filtros
+      const featured = filter === 'all' && !query;
+      list.classList.toggle('news-grid--featured', featured);
+      list.innerHTML = items.map((n, i) => newsCard(n, featured && i === 0)).join('');
       empty.hidden = items.length > 0;
       checkMedia(list);
     };
@@ -361,7 +391,7 @@ const PAGE_INIT = {
       $$('[data-news-filter]').forEach(o => o.setAttribute('aria-pressed', String(o === b)));
       render();
     }));
-    search.addEventListener('input', () => { query = search.value.trim().toLowerCase(); render(); });
+    search.addEventListener('input', () => { query = plain(search.value.trim()); render(); });
     render();
   }
 };
@@ -370,6 +400,7 @@ const PAGE_INIT = {
    Arranque (los scripts van al final del body: el DOM ya existe)
    -------------------------------------------------------------------------- */
 injectChrome();
+$$('[data-icon]').forEach(el => { el.outerHTML = icon(el.dataset.icon); });
 initLayers();
 initMenu();
 initSearch();

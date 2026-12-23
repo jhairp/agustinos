@@ -53,6 +53,7 @@
 /* Presencia (portada) */
 .home-presence { display: grid; gap: 3rem; align-items: center; }
 @media (min-width: 900px) { .home-presence { grid-template-columns: 5fr 6fr; gap: calc(var(--gap) * 2.5); } }
+.home-presence h2 { margin-bottom: 1.25rem; }
 .home-map { max-width: 460px; width: 100%; margin-inline: auto; }
 
 .region-list { margin-block: 2rem 1.5rem; border-top: var(--rule); }
@@ -90,3 +91,132 @@
   .call:first-child { padding-right: calc(var(--gap) * 2); }
   .call + .call { padding-left: calc(var(--gap) * 2); border-left: 1px solid rgba(150, 25, 46, 0.25); }
 }
+
+/* ==========================================================================
+   Páginas internas: piezas compartidas
+   ========================================================================== */
+.kicker { font-family: var(--font-serif); font-style: italic; color: var(--rojo); margin-bottom: 0.5rem; }
+.h-display { font-family: var(--font-display); font-size: var(--fs-h2); line-height: var(--lh-tight); margin-bottom: 1.5rem; }
+
+/* Título a la izquierda, introducción a la derecha */
+.history-head { display: grid; gap: 1.5rem; margin-bottom: clamp(2.5rem, 5vw, 4.5rem); }
+.history-head h2 { max-width: 15ch; }
+@media (min-width: 900px) { .history-head { grid-template-columns: 1fr 1fr; gap: 4rem; align-items: end; } }
+
+.sidehead h2 + .muted { margin-top: 1.25rem; max-width: 38ch; }
+.split--next { margin-top: var(--section); }
+
+/* ==========================================================================
+   Presencia en Bolivia
+   ========================================================================== */
+.structure { margin-top: 2.5rem; border-top: var(--rule); }
+.structure div { display: grid; gap: 0.25rem 2rem; padding-block: 1rem; border-bottom: var(--rule); }
+.structure dt { font-size: var(--fs-sm); color: var(--gris); }
+.structure dd { margin: 0; }
+.structure dd a { font-family: var(--font-serif); color: var(--tinta); text-decoration-color: var(--linea); }
+.structure dd a:hover { color: var(--rojo); text-decoration-color: currentColor; }
+.structure dd span { display: block; font-size: var(--fs-sm); color: var(--gris); margin-top: 0.2rem; }
+@media (min-width: 640px) { .structure div { grid-template-columns: 5fr 7fr; } }
+
+.presence { display: grid; gap: 3.5rem; }
+.presence-aside h2 { margin-bottom: 1rem; }
+.presence-map { max-width: 400px; margin: 1.5rem auto 0; }
+.presence-aside .filters { margin-top: 1.5rem; }
+@media (min-width: 1000px) {
+  .presence { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: calc(var(--gap) * 2.5); }
+  .presence-aside { position: sticky; top: calc(var(--header-h) + 1.5rem); align-self: start; }
+  .presence-map { max-width: 320px; margin-inline: 0; }
+}
+
+.region + .region { margin-top: clamp(3.5rem, 6vw, 5rem); }
+.region-name { margin-bottom: 1.75rem; }
+.places { display: grid; gap: 3.5rem; }
+.place .media { margin-bottom: 1.5rem; }
+.place-city { font-size: var(--fs-sm); color: var(--gris); margin-bottom: 0.35rem; }
+.place-role { font-family: var(--font-serif); font-style: italic; color: var(--rojo); margin-block: 0.4rem 1rem; }
+.place .facts { margin-top: 1.5rem; padding-top: 1.25rem; border-top: var(--rule); }
+
+/* ==========================================================================
+   Quiénes somos
+   ========================================================================== */
+.tenets { counter-reset: tenet; }
+.tenets li { counter-increment: tenet; display: grid; grid-template-columns: 3rem 1fr; padding-block: 2rem; border-top: var(--rule); }
+.tenets li:first-child { padding-top: 0; border-top: 0; }
+.tenets li > * { grid-column: 2; }
+.tenets li::before { content: counter(tenet); grid-row: 1 / 4; font-family: var(--font-display); font-size: var(--fs-h2); line-height: 1; color: var(--rojo); }
+.tenets .tenet-motto { font-family: var(--font-serif); font-style: italic; color: var(--rojo); margin-block: 0.35rem 0.9rem; }
+.tenets p { margin-top: 0; }
+
+@media (min-width: 900px) {
+  .timeline--wide { border-left: 0; margin-left: 0; }
+  .timeline--wide .timeline-item { display: grid; grid-template-columns: 5fr 7fr; gap: 2rem; padding: 2rem 0; border-top: 1px solid var(--linea); }
+  .timeline--wide .timeline-item::before { display: none; }
+  .timeline--wide .timeline-when { font-size: var(--fs-h3); line-height: var(--lh-head); margin: 0; }
+}
+
+.saints { display: grid; column-gap: calc(var(--gap) * 2); border-top: 1px solid var(--rojo); }
+.saint { padding-block: 1.5rem; border-bottom: 1px solid rgba(150, 25, 46, 0.2); }
+.saint .news-open { min-height: var(--tap); }
+.saint-title { margin-top: 0.2rem; }
+.saint .saint-feast { margin-top: 0.35rem; font-size: var(--fs-sm); color: var(--gris); }
+@media (min-width: 800px) { .saints { grid-template-columns: 1fr 1fr; } }
+
+.quote--spaced { margin-top: 2rem; padding-left: 1.5rem; border-left: 1px solid rgba(255, 255, 255, 0.4); }
+
+/* ==========================================================================
+   Qué hacemos
+   ========================================================================== */
+.parishes { margin-top: clamp(1.5rem, 3vw, 2.5rem); }
+.parish { display: grid; gap: 1rem 2rem; padding-block: 2rem; border-bottom: var(--rule); }
+.parish:last-child { border-bottom: 0; padding-bottom: 0; }
+.parish h3 { margin-bottom: 0.6rem; }
+.parish .kicker { margin-bottom: 0; }
+.parish .facts { align-content: start; }
+@media (min-width: 900px) {
+  .parish { grid-template-columns: 2fr 5fr 5fr; }
+  .parish .kicker { font-size: var(--fs-h4); }
+}
+
+/* ==========================================================================
+   Noticias
+   ========================================================================== */
+.section--after-head { padding-top: clamp(2.5rem, 5vw, 4rem); }
+.news-tools { display: grid; gap: 1.25rem; padding-bottom: 1.5rem; margin-bottom: clamp(2rem, 4vw, 3rem); border-bottom: var(--rule); }
+@media (min-width: 900px) { .news-tools { grid-template-columns: 1fr 300px; align-items: center; } }
+.news-empty { padding-block: 3rem; }
+.news-empty h3 { margin-bottom: 0.5rem; }
+
+@media (min-width: 720px) { .news-item--lead { grid-column: 1 / -1; } }
+@media (min-width: 900px) {
+  .news-item--lead { display: grid; grid-template-columns: 7fr 5fr; gap: calc(var(--gap) * 1.5); align-items: center; }
+  .news-item--lead .media { margin-bottom: 0; }
+  .news-item--lead h3 { font-family: var(--font-display); font-size: var(--fs-h2); line-height: var(--lh-tight); }
+  .news-item--lead p:last-child { font-size: var(--fs-base); }
+}
+/* Bajo la destacada: una fila de dos y una de tres */
+@media (min-width: 1100px) {
+  .news-grid--featured { grid-template-columns: repeat(6, 1fr); }
+  .news-grid--featured .news-item { grid-column: span 2; }
+  .news-grid--featured .news-item--lead { grid-column: 1 / -1; }
+  .news-grid--featured .news-item:nth-child(2), .news-grid--featured .news-item:nth-child(3) { grid-column: span 3; }
+}
+
+/* ==========================================================================
+   Contacto
+   ========================================================================== */
+.contact { display: grid; gap: 4rem; }
+.contact h2 { font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem); margin-bottom: 1.75rem; }
+@media (min-width: 900px) {
+  .contact { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: calc(var(--gap) * 2); }
+  .contact-seat { padding-left: calc(var(--gap) * 2); border-left: var(--rule); }
+}
+.contact-list { display: grid; gap: 1.5rem; margin-bottom: 1.75rem; }
+.contact-list li { display: flex; gap: 1rem; }
+.contact-list li > div { overflow-wrap: anywhere; }
+.contact-list .icon { margin-top: 0.2rem; color: var(--rojo); }
+.contact-list strong { display: block; }
+
+.account { margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid rgba(255, 255, 255, 0.3); }
+.account dt { font-size: var(--fs-sm); color: var(--texto-sobre-rojo); }
+.account dd { margin: 0.4rem 0 0; font-family: var(--font-serif); font-size: var(--fs-h3); }
+.account dd span { display: block; margin-top: 0.3rem; font-family: var(--font-sans); font-size: var(--fs-sm); color: var(--texto-sobre-rojo); }
