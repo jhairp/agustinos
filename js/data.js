@@ -117,15 +117,16 @@ const AGUSTINOS_DATA = {
       id: "san-agustin",
       name: "San Agustín de Hipona",
       title: "Padre y Doctor de la Iglesia, Fundador espiritual",
-      feast: "28 de Agosto",
+      feast: "28 de agosto",
       bio: "Nacido en Tagaste (África) en 354. Tras una intensa búsqueda de la verdad, se convirtió y fue obispo de Hipona. Su carisma de interioridad, amistad y comunión sigue inspirando al mundo entero.",
+      page: "pages/san-agustin.html",
       quote: "Tarde te amé, hermosura tan antigua y tan nueva, tarde te amé."
     },
     {
       id: "santa-monica",
       name: "Santa Mónica",
       title: "Madre de San Agustín, Modelo de perseverancia",
-      feast: "27 de Agosto",
+      feast: "27 de agosto",
       bio: "Madre ejemplar cuya incansable oración y lágrimas consiguieron la conversión de su hijo Agustín. Es protectora de las madres cristianas y patrona de la paciencia orante.",
       quote: "Una sola cosa os pido: que dondequiera que estéis os acordéis de mí ante el altar del Señor."
     },
@@ -133,7 +134,7 @@ const AGUSTINOS_DATA = {
       id: "san-nicolas-tolentino",
       name: "San Nicolás de Tolentino",
       title: "Primer santo de la Orden de San Agustín canonizado",
-      feast: "10 de Septiembre",
+      feast: "10 de septiembre",
       bio: "Fraile agustino distinguido por su cercanía a los enfermos, los pobres y las almas del purgatorio. Su pan bendito es signo de caridad viva en las comunidades bolivianas.",
       quote: "Quien da al necesitado con alegría, siembra para la vida eterna."
     },
@@ -141,7 +142,7 @@ const AGUSTINOS_DATA = {
       id: "santa-rita",
       name: "Santa Rita de Casia",
       title: "Abogada de las causas imposibles",
-      feast: "22 de Mayo",
+      feast: "22 de mayo",
       bio: "Monja agustina italiana que vivió el perdón heroico y la caridad profunda. Portó en su frente una espina de la Pasión de Cristo durante 15 años.",
       quote: "Nada hay imposible para quien cree y ama a Cristo crucificado."
     },
@@ -150,16 +151,114 @@ const AGUSTINOS_DATA = {
       name: "Fray Antonio de la Calancha",
       title: "Cronista insigne de Charcas y Bolivia",
       feast: "Memoria Histórica",
-      bio: "Nacido en Chuquisaca (Sucre) hacia 1584, fue fraile agustino, teólogo e ilustre cronista moralizado del Perú y Charcas. El Teologado de Cochabamba honra su nombre.",
+      bio: "Nacido en Chuquisaca (Sucre) en 1584, tomó el hábito agustino a los 14 años. Doctor en Teología, predicador y prior, escribió la «Corónica moralizada», obra clave para conocer la historia de los Andes. Murió en Lima en 1654. El Teologado de Cochabamba honra su nombre.",
       quote: "La historia y la verdad son el testimonio sagrado de las obras de Dios en estas tierras."
     },
     {
       id: "san-ezequiel-moreno",
       name: "San Ezequiel Moreno",
       title: "Obispo misionero y patrono de los enfermos de cáncer",
-      feast: "19 de Agosto",
+      feast: "19 de agosto",
       bio: "Religioso agustino que entregó su vida a las misiones en América con ardiente ardor apostólico y entrañable amor al Sagrado Corazón de Jesús.",
       quote: "Solo Dios basta; cumplir su voluntad es nuestro único descanso."
+    },
+    {
+      id: "san-fulgencio",
+      name: "San Fulgencio de Ruspe",
+      title: "Obispo y discípulo del pensamiento de San Agustín",
+      feast: "3 de enero",
+      bio: "Nacido en el norte de África hacia el año 468, dejó una carrera acomodada para hacerse monje. Fue obispo de Ruspe, en la actual Túnez, y sufrió destierro en Cerdeña por defender la fe católica ante los reyes arrianos. Murió en 533."
+    },
+    {
+      id: "beato-esteban-bellesini",
+      name: "Beato Esteban Bellesini",
+      title: "Párroco y educador",
+      feast: "3 de febrero",
+      bio: "Nació en Trento en 1774 y profesó como agustino en 1794. Se dedicó a la educación de los niños y, después, a la parroquia de Genazzano, junto al santuario de la Madre del Buen Consejo. Murió en 1840 tras accidentarse cuando acudía a atender a un enfermo."
+    },
+    {
+      id: "beato-anselmo-polanco",
+      name: "Beato Anselmo Polanco",
+      title: "Obispo de Teruel y mártir",
+      feast: "7 de febrero",
+      bio: "Agustino nacido en Palencia, España, en 1881. Fue provincial y, desde 1935, obispo de Teruel. Durante la guerra civil no quiso abandonar a su pueblo. Fue apresado en 1938 y fusilado el 7 de febrero de 1939. Juan Pablo II lo beatificó en 1995."
+    },
+    {
+      id: "beata-elena-udine",
+      name: "Beata Elena Valentini de Údine",
+      title: "Madre de familia y agustina seglar",
+      feast: "23 de abril",
+      bio: "Vivió en Údine, Italia, en el siglo XV. Al enviudar ingresó en la rama seglar agustiniana y dedicó el resto de su vida a la oración, la penitencia y el servicio a los pobres. Murió en 1458."
+    },
+    {
+      id: "santos-alipio-posidio",
+      name: "Santos Alipio y Posidio",
+      title: "Amigos de San Agustín y obispos",
+      feast: "16 de mayo",
+      bio: "Alipio, amigo de juventud de Agustín, se bautizó con él en 387 y fue obispo de Tagaste. Posidio vivió en el monasterio de Hipona, fue obispo de Calama, acompañó a Agustín en su muerte y escribió su primera biografía."
+    },
+    {
+      id: "beato-santiago-viterbo",
+      name: "Beato Santiago de Viterbo",
+      title: "Teólogo y arzobispo de Nápoles",
+      feast: "4 de junio",
+      bio: "Agustino italiano del siglo XIII. Enseñó Teología en la Universidad de París y escribió sobre la Iglesia y su gobierno. Fue arzobispo de Benevento y de Nápoles, donde murió a comienzos del siglo XIV."
+    },
+    {
+      id: "san-juan-sahagun",
+      name: "San Juan de Sahagún",
+      title: "Predicador y pacificador de Salamanca",
+      feast: "12 de junio",
+      bio: "Nació en Sahagún, España, hacia 1430. Tomó el hábito agustino en Salamanca en 1463 y se hizo querer por su predicación valiente y por reconciliar a los bandos enfrentados de la ciudad. Murió allí el 11 de junio de 1479."
+    },
+    {
+      id: "santa-clara-montefalco",
+      name: "Santa Clara de Montefalco",
+      title: "Contemplativa de la cruz",
+      feast: "17 de agosto",
+      bio: "Nació en Montefalco, Italia, en 1268 y tomó el nombre de Clara de la Cruz. Vivió en el monasterio una intensa oración centrada en la Pasión de Cristo. Murió el 17 de agosto de 1308."
+    },
+    {
+      id: "san-alonso-orozco",
+      name: "San Alonso de Orozco",
+      title: "Predicador y escritor espiritual",
+      feast: "19 de septiembre",
+      bio: "Nació en Oropesa, España, en 1500. Profesó como agustino en 1523 en manos de santo Tomás de Villanueva. Fue predicador real desde 1554 y, aun así, vivió con sencillez y cercanía a los pobres de Madrid, donde murió en 1591. Juan Pablo II lo canonizó en 2002."
+    },
+    {
+      id: "santo-tomas-villanueva",
+      name: "Santo Tomás de Villanueva",
+      title: "Arzobispo de Valencia y titular de nuestro Vicariato",
+      feast: "10 de octubre",
+      bio: "Nació en Fuenllana, España, en 1486 y profesó como agustino en Salamanca en 1517. Fue prior, provincial y, desde 1544, arzobispo de Valencia. Reformó la vida de su diócesis, fundó un colegio para formar sacerdotes y repartió sus bienes entre los pobres. Murió en 1555."
+    },
+    {
+      id: "santa-magdalena-nagasaki",
+      name: "Santa Magdalena de Nagasaki",
+      title: "Laica agustina y mártir",
+      feast: "20 de octubre",
+      bio: "Joven japonesa, hija de mártires cristianos. En 1625 ingresó en la Tercera Orden agustiniana y ayudó a los misioneros como catequista e intérprete. Murió mártir en 1634. Juan Pablo II la canonizó en 1987."
+    },
+    {
+      id: "san-juan-stone",
+      name: "San Juan Stone",
+      title: "Mártir de la fidelidad a la Iglesia",
+      feast: "25 de octubre",
+      bio: "Fraile agustino del convento de Canterbury, en Inglaterra. En 1538 se negó a firmar el juramento que reconocía a Enrique VIII como cabeza de la Iglesia. Fue ejecutado en 1539 y canonizado en 1970 con otros mártires ingleses."
+    },
+    {
+      id: "beato-mariano-mata",
+      name: "Beato Mariano de la Mata",
+      title: "Misionero y educador en Brasil",
+      feast: "5 de noviembre",
+      bio: "Agustino español nacido en Palencia en 1905. Pasó la mayor parte de su vida en Brasil, como profesor, párroco y amigo de los enfermos y los niños de São Paulo, donde murió en 1983. Fue beatificado en 2006."
+    },
+    {
+      id: "beato-federico-ratisbona",
+      name: "Beato Federico de Ratisbona",
+      title: "Hermano carpintero",
+      feast: "29 de noviembre",
+      bio: "Hermano agustino del convento de San Nicolás de Ratisbona, en Alemania. Sirvió a su comunidad con trabajos sencillos, como carpintero y leñador, y fue conocido por su humildad y su amor a la Eucaristía. Murió en 1329."
     }
   ],
 

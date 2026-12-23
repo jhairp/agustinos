@@ -7,9 +7,10 @@ Sitio estático en HTML, CSS y JavaScript, sin frameworks ni compilación. Para 
 ```
 index.html                 Portada
 pages/
-  quienes-somos.html       Carisma, historia, organización, santos, Fray Antonio de la Calancha y San Agustín
+  quienes-somos.html       Carisma, historia, organización, santos y Fray Antonio de la Calancha
+  san-agustin.html         Vida y obras de San Agustín
   presencia.html           Estructura del Vicariato, mapa y comunidades por departamento
-  que-hacemos.html         Colegio, Teologado, parroquias y misiones
+  que-hacemos.html         Colegios, Santa Rita, Teologado, parroquias y misiones
   ser-agustino.html        Vocaciones: itinerario, preguntas frecuentes y formulario
   noticias.html            Noticias con filtros y búsqueda
   contacto.html            Formulario, sede central y cómo colaborar
@@ -23,6 +24,7 @@ js/
   components.js            Íconos, header, footer, modales y mapa
   main.js                  Comportamiento común y de cada página
 assets/img/                Logo y fotos
+assets/video/              Video de portada (dos tamaños, sin sonido)
 docs/                      Plan del rediseño, lista de imágenes y pendientes
 tools/                     check.mjs (enlaces y reglas) y shot.mjs (capturas con Edge)
 ```

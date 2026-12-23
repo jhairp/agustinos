@@ -15,6 +15,9 @@
 .hero-media.is-missing::after { display: none; }
 .hero-media .media-ph { top: 0; right: 0; left: auto; bottom: auto; color: var(--texto-sobre-rojo); }
 .hero-media .media-ph::before { display: none; }
+.hero-media video { width: 100%; height: 100%; object-fit: cover; }
+.hero-toggle { min-height: var(--tap); margin-top: 1rem; font-size: var(--fs-sm); color: var(--texto-sobre-rojo); text-decoration: underline; text-underline-offset: 0.25em; }
+.hero-toggle:hover { color: var(--blanco); }
 .hero-content { position: relative; z-index: 1; padding-block: 7rem clamp(3rem, 8vw, 6rem); }
 .hero h1 { color: var(--blanco); font-size: clamp(2.75rem, 1.5rem + 5.4vw, 6.25rem); line-height: 1.02; max-width: 12ch; }
 .hero-kicker { font-family: var(--font-serif); font-style: italic; color: var(--texto-sobre-rojo); margin-bottom: 1.25rem; }
@@ -166,6 +169,26 @@
 .saint .saint-feast { margin-top: 0.35rem; font-size: var(--fs-sm); color: var(--gris); }
 @media (min-width: 800px) { .saints { grid-template-columns: 1fr 1fr; } }
 
+/* Destacado: la fiesta más próxima */
+.saint-next { max-width: var(--measure); margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+.saint-next .h-display { margin-bottom: 0.5rem; }
+.saint-next .saint-feast { font-family: var(--font-serif); font-style: italic; color: var(--rojo); margin-bottom: 0.6rem; }
+.saint-next .saint-title { margin-bottom: 1rem; color: var(--gris); }
+.saint-next .text-link { display: inline-block; margin-top: 1rem; }
+.saints-title { margin-bottom: 1.25rem; }
+.saint h4 { font-size: var(--fs-h4); }
+
+/* Valores en dos columnas (carisma, obras de San Agustín) */
+.values { display: grid; gap: 0 calc(var(--gap) * 2); margin-top: clamp(3rem, 6vw, 5rem); border-top: 1px solid var(--rojo); }
+.values--first { margin-top: 0; }
+.value { padding-block: 2rem; border-bottom: var(--rule); }
+.value h3 { margin-bottom: 0.6rem; }
+.value-ref { margin-top: 0.9rem; font-family: var(--font-serif); font-style: italic; color: var(--rojo); }
+.value-ref cite { font-family: var(--font-sans); font-style: normal; font-size: var(--fs-sm); color: var(--gris); }
+@media (min-width: 800px) { .values { grid-template-columns: 1fr 1fr; } }
+.source-note { margin-top: 1.5rem; font-size: var(--fs-sm); color: var(--gris); }
+.sidehead--next { margin-top: clamp(3rem, 6vw, 5rem); }
+
 .quote--spaced { margin-top: 2rem; padding-left: 1.5rem; border-left: 1px solid rgba(255, 255, 255, 0.4); }
 
 /* ==========================================================================
@@ -181,6 +204,22 @@
   .parish { grid-template-columns: 2fr 5fr 5fr; }
   .parish .kicker { font-size: var(--fs-h4); }
 }
+
+.chapels { display: grid; gap: 2rem var(--gap); }
+.chapels h4 { margin: 0.9rem 0 0.25rem; }
+.chapels p { font-size: var(--fs-sm); color: var(--gris); }
+@media (min-width: 560px) { .chapels { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 900px) {
+  .chapels-wrap { grid-column: 1 / -1; margin-top: 1rem; }
+  .chapels { grid-template-columns: repeat(6, 1fr); }
+  .chapels li { grid-column: span 2; }
+  .chapels li:nth-child(n + 4) { grid-column: span 3; }
+}
+.milestones { margin-top: clamp(2.5rem, 5vw, 4rem); }
+.milestones .structure { margin-top: 1rem; }
+@media (min-width: 700px) { .milestones .structure div { grid-template-columns: 6rem 1fr; } }
+#suizo-aleman .facts { margin-top: 1.5rem; }
+#santa-rita h4 { margin-block: 1.5rem 0.5rem; }
 
 /* ==========================================================================
    Noticias

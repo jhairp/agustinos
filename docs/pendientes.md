@@ -5,8 +5,8 @@ Decisión del 21-12-2026: en esta fase solo se rediseña y **la información del
 ## Antes de publicar
 
 - **Los formularios todavía no envían nada.** Contacto y Vocaciones muestran «tu mensaje ha sido enviado», pero el sitio es estático y los datos se pierden. Ya era así antes del rediseño. Hay que conectarlos a un servicio de formularios o a un correo.
-- **Fotos:** faltan las 5 fotos reales de las comunidades (ver «Fotos reales necesarias»). Hasta que se guarden en `assets/img/`, los visitantes ven un recuadro con el nombre del archivo en Presencia. Las otras 23 imágenes ya están: son de ambiente, generadas con IA.
-- **Vista previa al compartir (Open Graph):** `og:image` necesita la dirección completa (`https://dominio/assets/img/hero-comunidad.jpg`). Cambiarla en las 7 páginas cuando se conozca el dominio.
+- **Fotos:** faltan las 5 fotos reales de las comunidades (ver «Fotos reales necesarias»). Hasta que se guarden en `assets/img/`, los visitantes ven un recuadro con el nombre del archivo en Presencia. El resto de las imágenes ya está: son de ambiente, generadas con IA.
+- **Vista previa al compartir (Open Graph):** usa `https://agustinos.vercel.app`. Si el sitio cambia de dominio, actualizar `og:url` y `og:image` en las 8 páginas.
 
 ## Datos por confirmar
 
@@ -21,6 +21,13 @@ Decisión del 21-12-2026: en esta fase solo se rediseña y **la información del
 | Redes sociales | Footer | Apuntan a `facebook.com`, `instagram.com` y `youtube.com` genéricos; faltan las URL reales |
 | Fecha de llegada a los Yungas («década de 1930», «más de 90 años») | Quiénes somos, portada | Confirmar el año exacto si se quiere citar |
 | Cita atribuida a Fray Antonio de la Calancha y otras citas de santos en `data.js` | Quiénes somos | Confirmar la fuente |
+| San Nicolás de Tolentino: ¿Cochabamba o La Paz? | Presencia, Contacto y footer lo sitúan en La Paz (Mercado y Ayacucho) | Qué hacemos ya lo sitúa en Cochabamba (Tupuraya), por indicación de Jhair. Confirmar qué casa es la sede de La Paz |
+| Dirección del Colegio San Agustín | `js/data.js` | El sitio dice Av. Ramón Rivero y Pantaleón Dalence; la información pública del colegio, Av. América Este 1359 |
+| Permiso de uso del video de portada | Portada | Es de augustinian.org; conviene avisarles o pedir su autorización |
+| Kínder Santa Rita | Qué hacemos | No hay información pública: faltan dirección, horarios, edades y teléfono |
+| Dirección y datos de los cinco templos de la parroquia Santísima Trinidad | Qué hacemos | Los nombres vienen de la página de la OALA; confirmar con la parroquia |
+| Apellido del constructor de Curahuara de Carangas | Quiénes somos, historia | Aparece como «Vitazol» y como «Vitasol» según la fuente |
+| Año de la «Corónica moralizada» | Quiénes somos, Calancha | Las fuentes dan 1631 o 1638; el sitio dice «década de 1630» |
 | Páginas de Privacidad, Términos y Brand Portal | Antes en el footer | No existían (enlaces `#`); se quitaron del footer |
 
 ## Fotos reales necesarias
@@ -32,5 +39,7 @@ Ver `docs/imagenes.md`, columna «Nota». Las que dicen **reemplazar por foto re
 - Convento San Nicolás de Tolentino (La Paz)
 - Casa de Formación P. Tomás Van der Vloodt (La Paz)
 - Misión de Chirca (Sud Yungas)
+- Los cinco templos de la parroquia Santísima Trinidad (La Paz)
+- Colegio Suizo Alemán, Kínder Santa Rita y CEA Santa Rita
 - Aula de innovación y ciencias (noticia 2)
 - Aula del Colegio y biblioteca del Teologado (de momento, de ambiente)

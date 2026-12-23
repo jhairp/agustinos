@@ -8,9 +8,14 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_BO">
   <meta property="og:site_name" content="Agustinos Bolivia">
-  <meta property="og:title" content="Quiénes somos — Agustinos Bolivia | Orden de San Agustín">
-  <meta property="og:description" content="Conoce la historia, el carisma agustiniano y las figuras señeras de la Orden de San Agustín en Bolivia.">
-  <meta property="og:image" content="../assets/img/hero-comunidad.jpg">
+  <meta property="og:title" content="Quiénes somos | Agustinos Bolivia">
+  <meta property="og:description" content="Frailes y laicos unidos en oración, comunidad y servicio. Conoce la historia y el carisma de los agustinos en Bolivia.">
+  <meta property="og:url" content="https://agustinos.vercel.app/pages/quienes-somos.html">
+  <meta property="og:image" content="https://agustinos.vercel.app/assets/img/compartir-hermanos-orando.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Frailes agustinos de rodillas orando en una capilla de piedra">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#96192E">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
   <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
@@ -83,6 +88,30 @@
             </div>
           </li>
         </ol>
+
+        <div class="values">
+          <article class="value">
+            <h3>Vida común</h3>
+            <p>Vivir juntos es mucho más que compartir techo y tareas. La comunidad es el lugar donde los hermanos buscan a Dios unos con otros y se sostienen en el camino.</p>
+            <p class="value-ref">«La comunidad es el eje en torno al cual gira la vida religiosa agustiniana». <cite>Constituciones, 26</cite></p>
+          </article>
+          <article class="value">
+            <h3>Seguimiento a Cristo</h3>
+            <p>Cristo es el centro de todo lo que somos y hacemos. Permanecer unidos a Él, en la oración y en la vida diaria, da sentido a la consagración y a la misión.</p>
+            <p class="value-ref">Es la norma fundamental de la vida religiosa. <cite>Constituciones, 17</cite></p>
+          </article>
+          <article class="value">
+            <h3>Inquietud</h3>
+            <p>El corazón agustiniano no se conforma. Sigue buscando en lo espiritual, vuelve una y otra vez al encuentro con Dios y se deja mover por el amor al hermano concreto.</p>
+            <p class="value-ref">Un deseo de Dios continuo, que no se sacia. <cite>Constituciones, 22</cite></p>
+          </article>
+          <article class="value">
+            <h3>Abiertos al mundo</h3>
+            <p>La vida interior no nos encierra. Nos hace sensibles al dolor y a las esperanzas de la gente, y convierte la caridad en solidaridad con quien más lo necesita.</p>
+            <p class="value-ref">Solidarios con toda la familia humana. <cite>Constituciones, 35</cite></p>
+          </article>
+        </div>
+        <p class="source-note">Con base en <a href="https://agustinos.es/carisma-y-valores/" target="_blank" rel="noopener">Carisma y valores</a>, de los Agustinos de España.</p>
       </div>
     </section>
 
@@ -96,6 +125,13 @@
           </div>
         </div>
         <ol class="timeline timeline--wide">
+          <li class="timeline-item">
+            <span class="timeline-when">1608</span>
+            <div>
+              <h3>Capilla Sixtina de los Andes</h3>
+              <p>Se termina el templo de Curahuara de Carangas, en Oruro, construido por fray Juan Ortiz Vitazol. Los murales bíblicos que cubren sus muros y su techo le dieron el nombre con el que hoy se la conoce.</p>
+            </div>
+          </li>
           <li class="timeline-item">
             <span class="timeline-when">Siglos XVI – XVII</span>
             <div>
@@ -120,8 +156,13 @@
           <li class="timeline-item">
             <span class="timeline-when">Actualidad</span>
             <div>
-              <h3>Teologado, pre-noviciado y Vicariato moderno</h3>
-              <p>Consolidación de las casas de formación sacerdotal y pastoral juvenil activa en el eje central de Bolivia (La Paz, Cochabamba y Santa Cruz).</p>
+              <h3>Tres ejes de nuestra misión</h3>
+              <ul class="dash-list">
+                <li>Pastoral educativa</li>
+                <li>Pastoral parroquial</li>
+                <li>Formación inicial</li>
+              </ul>
+              <p>Consolidación de las pastorales parroquial y educativa. Apertura de la formación inicial a futuros candidatos a la Orden de San Agustín en La Paz, Cochabamba y Santa Cruz.</p>
             </div>
           </li>
         </ol>
@@ -134,7 +175,7 @@
           <h2 id="organizacion-title" class="rule">Dependencia y hermandad</h2>
         </div>
         <div>
-          <p class="lead">Orgánicamente, el Vicariato de Bolivia se vincula y colabora estrechamente con la Provincia Agustiniana de Chile y la Curia General en Roma, manteniendo unidad espiritual con la Orden de San Agustín en los cinco continentes.</p>
+          <p class="lead">Orgánicamente, el Vicariato Santo Tomás de Villanueva de Bolivia se vincula y colabora estrechamente con la Provincia Nuestra Señora de Gracia de Chile.</p>
           <div class="btn-row"><a href="presencia.html" class="btn btn--ghost">Ver comunidades y obras en Bolivia</a></div>
         </div>
       </div>
@@ -144,36 +185,38 @@
       <div class="container">
         <div class="history-head">
           <h2 id="santos-title" class="rule">Testigos del amor y de la verdad</h2>
-          <p>Santos y figuras ilustres de la familia agustiniana. Elige un nombre para leer su semblanza biográfica, carisma e inspiración para nuestra vida cotidiana.</p>
+          <p>Santos y beatos de la familia agustiniana, ordenados según la fiesta más próxima. Elige un nombre para leer su semblanza.</p>
         </div>
+        <article class="saint-next" id="saintNext"></article>
+        <h3 class="saints-title">Las siguientes celebraciones</h3>
         <ul class="saints" id="saintsList"></ul>
+        <div class="btn-row"><button class="btn btn--ghost" type="button" id="saintsMore" aria-expanded="false" aria-controls="saintsList">Ver todo el año</button></div>
       </div>
     </section>
 
     <section class="section" id="fray-calancha" aria-labelledby="calancha-title">
-      <div class="container sidehead">
-        <div>
-          <h2 id="calancha-title" class="rule">Fray Antonio de la Calancha</h2>
-        </div>
-        <div class="stack" id="calanchaText"></div>
-      </div>
-    </section>
-
-    <section class="section section--red" id="san-agustin" aria-labelledby="agustin-title">
       <div class="container split">
-        <div>
-          <h2 id="agustin-title" class="rule">San Agustín de Hipona (354 – 430)</h2>
-          <p>Filósofo, teólogo y obispo de Hipona en el norte de África. Su vida representa el anhelo humano por encontrar la Verdad que trasciende y sacia el alma. Sus obras como las <em>Confesiones</em>, <em>La Ciudad de Dios</em> y su <em>Regla</em> continúan guiando a millones en la búsqueda de Dios y de la concordia entre hermanos.</p>
-          <blockquote class="quote quote--spaced">
-            <p>«Tarde te amé, hermosura tan antigua y tan nueva, tarde te amé. Y ves que tú estabas dentro y yo fuera, y por fuera te buscaba...»</p>
-            <footer>San Agustín — Confesiones, X, 27</footer>
-          </blockquote>
-          <div class="btn-row"><button class="btn btn--light" type="button" data-saint-id="san-agustin">Leer semblanza completa</button></div>
+        <div class="stack">
+          <h2 id="calancha-title" class="rule">Fray Antonio de la Calancha</h2>
+          <p class="lead">Cronista insigne de Charcas y Bolivia (1584 – 1654)</p>
+          <p>Nació en Chuquisaca, la actual Sucre, hijo del capitán andaluz Francisco de la Calancha y de María de Benavides. Le correspondía heredar la encomienda de su padre, pero renunció a ella y tomó el hábito agustino a los 14 años.</p>
+          <p>Estudió en el Colegio San Ildefonso de Lima, del que después fue rector, y se doctoró en Teología en la Universidad de San Marcos. Ganó fama de gran predicador y fue prior de los conventos de Arequipa, Trujillo y Lima.</p>
+          <p>Sus viajes por el virreinato, con estancias en Potosí y Cusco, le dieron la materia de su obra: preguntó, escuchó y anotó lo que contaban frailes, vecinos e indígenas de cada lugar.</p>
         </div>
-        <figure class="media media--4x5">
-          <img src="../assets/img/san-agustin-libro.jpg" alt="Libro antiguo abierto junto a una vela" width="1200" height="1500" loading="lazy">
-          <figcaption class="media-ph" aria-hidden="true">san-agustin-libro.jpg</figcaption>
+        <figure class="media media--3x2">
+          <img src="../assets/img/calancha-cronista.jpg" alt="Escritorio colonial con un manuscrito, una pluma y un mapa de los Andes" width="1200" height="800" loading="lazy">
+          <figcaption class="media-ph" aria-hidden="true">calancha-cronista.jpg</figcaption>
         </figure>
+      </div>
+      <div class="container sidehead sidehead--next">
+        <div>
+          <h3 class="h-display">La «Corónica moralizada»</h3>
+        </div>
+        <div class="stack">
+          <p>Su gran libro es la <em>Corónica moralizada del Orden de San Agustín en el Perú</em>, publicada en Barcelona en la década de 1630. Narra la llegada y las misiones de los agustinos en los Andes, entre ellas las del altiplano y el santuario de Copacabana.</p>
+          <p>También recoge creencias, costumbres y relatos de los pueblos andinos y de la costa. Por eso hoy la consultan tanto historiadores como antropólogos. Pronto circuló en versiones abreviadas en latín y en francés.</p>
+          <p>Murió en Lima el 1 de marzo de 1654. Fray Bernardo de Torres continuó su crónica. En Cochabamba, el <a href="que-hacemos.html#teologado">Teologado Fray Antonio de la Calancha</a> mantiene vivo su nombre.</p>
+        </div>
       </div>
     </section>
   </main>

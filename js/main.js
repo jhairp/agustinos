@@ -38,6 +38,21 @@ const plain = text => String(text).toLowerCase().normalize('NFD').replace(/[\u03
 // "28 de Agosto" lleva el prefijo "Fiesta:"; "Memoria Histórica" se muestra tal cual
 const feastLabel = feast => (/^\d/.test(feast) ? `Fiesta: ${feast}` : feast);
 
+const SAINTS_SHOWN = 6;
+
+/** Santos con fiesta («28 de agosto»), del más próximo a `today` al más lejano, dando la vuelta al año. */
+function saintsByFeast(today) {
+  const names = Object.values(MONTHS).filter((m, i, all) => all.indexOf(m) === i);
+  const start = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+  return DATA.saints.flatMap(s => {
+    const [, day, month] = s.feast.match(/^(\d+) de (\S+)$/) || [];
+    if (!day) return [];
+    let date = new Date(start.getFullYear(), names.indexOf(month), Number(day));
+    if (date < start) date = new Date(start.getFullYear() + 1, names.indexOf(month), Number(day));
+    return [{ ...s, days: Math.round((date - start) / 864e5) }];
+  }).sort((a, b) => a.days - b.days);
+}
+
 const telHref = phone => String(phone).replace(/[^\d+]/g, '');
 
 /* --------------------------------------------------------------------------
@@ -125,11 +140,12 @@ function openNewsModal(id) {
 function openSaintModal(id) {
   const s = DATA.saints.find(x => x.id === id);
   if (!s) return;
+  if (s.page) { location.href = BASE + s.page; return; }
   showContent(`
     <p class="news-meta">${escapeHtml(feastLabel(s.feast))}</p>
     <h2 id="contentTitle">${escapeHtml(s.name)}</h2>
     <p class="lead">${escapeHtml(s.title)}</p>
-    <blockquote class="quote"><p>«${escapeHtml(s.quote)}»</p></blockquote>
+    ${s.quote ? `<blockquote class="quote"><p>«${escapeHtml(s.quote)}»</p></blockquote>` : ''}
     <p>${escapeHtml(s.bio)}</p>`);
 }
 
@@ -166,7 +182,7 @@ function initMenu() {
   toggle.addEventListener('click', () => setOpen(true));
   close.addEventListener('click', () => setOpen(false));
   $$('a', menu).forEach(a => a.addEventListener('click', () => closeLayer(false)));
-  window.addEventListener('resize', () => { if (window.innerWidth >= 1140 && openLayer === menu) setOpen(false); });
+  window.addEventListener('resize', () => { if (window.innerWidth >= 1200 && openLayer === menu) setOpen(false); });
   new MutationObserver(() => { if (menu.hidden) toggle.setAttribute('aria-expanded', 'false'); }).observe(menu, { attributes: true, attributeFilter: ['hidden'] });
 }
 
@@ -276,6 +292,20 @@ function placeCard(c) {
   </article>`;
 }
 
+/** Video de portada: botón de pausa, y detenido de entrada si la persona pidió menos movimiento. */
+function initHeroVideo() {
+  const video = $('#heroVideo');
+  const toggle = $('#heroToggle');
+  if (!video || !toggle) return;
+  const label = () => { toggle.textContent = video.paused ? 'Reproducir video' : 'Pausar video'; };
+  video.addEventListener('play', label);
+  video.addEventListener('pause', label);
+  toggle.addEventListener('click', () => { if (video.paused) video.play().catch(label); else video.pause(); });
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { video.autoplay = false; video.pause(); }
+  toggle.hidden = false;
+  label();
+}
+
 const PAGE_INIT = {
   inicio() {
     const list = $('#homeNews');
@@ -289,6 +319,7 @@ const PAGE_INIT = {
         <span class="region-list-works">${DATA.communities.filter(c => c.dept === r.id).map(c => escapeHtml(c.name)).join('<br>')}</span>
       </a></li>`).join('');
     initQuoteCycle();
+    initHeroVideo();
   },
 
   presencia() {
@@ -340,18 +371,33 @@ const PAGE_INIT = {
 
   'quienes-somos'() {
     const list = $('#saintsList');
-    if (list) list.innerHTML = DATA.saints.map(s => `
+    if (!list) return;
+    // La primera es la fiesta de hoy o la más próxima; después sigue el resto del año
+    const [next, ...rest] = saintsByFeast(new Date());
+    $('#saintNext').innerHTML = `
+      <p class="saint-feast">${next.days === 0 ? 'Hoy celebramos' : 'Próxima celebración'}: ${escapeHtml(next.feast)}</p>
+      <h3 class="h-display">${escapeHtml(next.name)}</h3>
+      <p class="saint-title">${escapeHtml(next.title)}</p>
+      <p>${escapeHtml(next.bio)}</p>
+      ${next.page ? `<a class="text-link" href="${BASE}${next.page}">Conocer su vida</a>` : ''}`;
+    const show = saints => {
+      list.innerHTML = saints.map(s => `
       <li class="saint">
-        <h3><button class="news-open" type="button" data-saint-id="${s.id}">${escapeHtml(s.name)}</button></h3>
+        <h4>${s.page
+          ? `<a class="news-open" href="${BASE}${s.page}">${escapeHtml(s.name)}</a>`
+          : `<button class="news-open" type="button" data-saint-id="${s.id}">${escapeHtml(s.name)}</button>`}</h4>
         <p class="saint-title">${escapeHtml(s.title)}</p>
         <p class="saint-feast">${escapeHtml(feastLabel(s.feast))}</p>
       </li>`).join('');
-    const cal = DATA.saints.find(s => s.id === 'fray-antonio-calancha');
-    const box = $('#calanchaText');
-    if (cal && box) box.innerHTML = `
-      <p class="lead">${escapeHtml(cal.title)}</p>
-      <p>${escapeHtml(cal.bio)}</p>
-      <blockquote class="quote"><p>«${escapeHtml(cal.quote)}»</p></blockquote>`;
+    };
+    const more = $('#saintsMore');
+    show(rest.slice(0, SAINTS_SHOWN));
+    more.addEventListener('click', () => {
+      const open = more.getAttribute('aria-expanded') !== 'true';
+      more.setAttribute('aria-expanded', String(open));
+      more.textContent = open ? 'Ver menos' : 'Ver todo el año';
+      show(open ? rest : rest.slice(0, SAINTS_SHOWN));
+    });
   },
 
   'ser-agustino'() {

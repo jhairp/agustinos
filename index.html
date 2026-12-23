@@ -10,7 +10,12 @@
   <meta property="og:site_name" content="Agustinos Bolivia">
   <meta property="og:title" content="Agustinos Bolivia — Orden de San Agustín | Vicariato de Bolivia">
   <meta property="og:description" content="Sitio oficial del Vicariato de Bolivia de la Orden de San Agustín (O.S.A.). Educación, vida comunitaria, pastoral y vocaciones con el carisma de San Agustín.">
-  <meta property="og:image" content="assets/img/hero-comunidad.jpg">
+  <meta property="og:url" content="https://agustinos.vercel.app/">
+  <meta property="og:image" content="https://agustinos.vercel.app/assets/img/compartir-agustinos.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Frailes agustinos caminando por un claustro colonial al atardecer">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#96192E">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
@@ -31,8 +36,10 @@
     <!-- (a) Portada -->
     <section class="hero" aria-labelledby="hero-title">
       <figure class="media hero-media">
-        <img src="assets/img/hero-comunidad.jpg" alt="Frailes agustinos caminando por un claustro colonial al atardecer" width="2400" height="1350" fetchpriority="high">
-        <figcaption class="media-ph" aria-hidden="true">hero-comunidad.jpg</figcaption>
+        <video id="heroVideo" poster="assets/img/portada-video.jpg" width="1280" height="720" autoplay muted loop playsinline aria-label="El papa León XIV conversa con frailes agustinos y recibe la medalla de San Agustín">
+          <source src="assets/video/portada-480.mp4" type="video/mp4" media="(max-width: 700px)">
+          <source src="assets/video/portada-720.mp4" type="video/mp4">
+        </video>
       </figure>
       <div class="container hero-content">
         <p class="hero-kicker">Orden de San Agustín · Vicariato de Bolivia</p>
@@ -42,6 +49,7 @@
           <a href="pages/quienes-somos.html" class="btn btn--light">Quiénes somos</a>
           <a href="pages/ser-agustino.html" class="btn btn--ghost-light">Vocaciones agustinianas</a>
         </div>
+        <button class="hero-toggle" type="button" id="heroToggle" hidden>Pausar video</button>
       </div>
     </section>
 

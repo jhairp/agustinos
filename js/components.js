@@ -50,12 +50,14 @@ const NAV = [
     ['Historia en Bolivia', 'pages/quienes-somos.html#historia'],
     ['Organización del Vicariato', 'pages/quienes-somos.html#organizacion'],
     ['Santos y testigos', 'pages/quienes-somos.html#santos'],
-    ['Fray Antonio de la Calancha', 'pages/quienes-somos.html#fray-calancha'],
-    ['San Agustín de Hipona', 'pages/quienes-somos.html#san-agustin']
+    ['Fray Antonio de la Calancha', 'pages/quienes-somos.html#fray-calancha']
   ] },
-  { id: 'presencia', label: 'Presencia en Bolivia', href: 'pages/presencia.html' },
+  { id: 'san-agustin', label: 'San Agustín', href: 'pages/san-agustin.html' },
+  { id: 'presencia', label: 'Presencia', href: 'pages/presencia.html' },
   { id: 'que-hacemos', label: 'Qué hacemos', href: 'pages/que-hacemos.html', sub: [
+    ['Colegio Suizo Alemán', 'pages/que-hacemos.html#suizo-aleman'],
     ['Colegio San Agustín', 'pages/que-hacemos.html#colegio-cbba'],
+    ['Kínder y CEA Santa Rita', 'pages/que-hacemos.html#santa-rita'],
     ['Teologado', 'pages/que-hacemos.html#teologado'],
     ['Parroquias y pastoral', 'pages/que-hacemos.html#pastoral'],
     ['Misiones y obras sociales', 'pages/que-hacemos.html#misiones']
