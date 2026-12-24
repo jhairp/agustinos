@@ -8,15 +8,22 @@
  *   texts   [título, URL] de ediciones completas que se pueden enlazar libremente
  *   reader  obra de dominio público que se lee dentro de la página (Wikisource)
  *
- * DIRECT_LINKS: las normas de augustinus.it solo autorizan enlazar a su página de inicio.
- * Con su permiso, cambia false por true y cada libro llevará directamente a su obra.
+ * author  solo si no es San Agustín
+ * url     dirección propia (con urlNote), cuando no está en la versión española
+ *
+ * DIRECT_LINKS: cada libro enlaza directamente a su obra (pedido de Jhair, 24-12-2026). Las normas
+ * de augustinus.it solo autorizan la página de inicio: ver docs/pendientes.md. Con false, se vuelve a ella.
  */
-const DIRECT_LINKS = false;
+const DIRECT_LINKS = true;
 const AUGUSTINUS = 'https://www.augustinus.it/';
+
+// Autor de la pintura de cada portada: assets/img/portadas/01.jpg, 02.jpg… (créditos en docs/portadas.md)
+const PINTORES = ["Benozzo Gozzoli", "Benozzo Gozzoli", "Sandro Botticelli", "Claudio Coello", "Sandro Botticelli", "Philippe de Champaigne", "Anton van Dyck", "Sandro Botticelli", "Benozzo Gozzoli", "Benozzo Gozzoli", "Antonio Rodríguez", "Carlo Crivelli", "Ary Scheffer", "Juan Pantoja de la Cruz", "Carlo Cignani", "Giacomo Ceruti", "Melchor Pérez de Holguín", "Fresco antiguo de Letrán", "Vittore Carpaccio", "Piero della Francesca", "Taller de Michael Wolgemut", "Tiziano", "Abraham Bloemaert", "José de Ribera", "Vittore Carpaccio", "Benozzo Gozzoli", "Philippe de Champaigne", "Francisco de Zurbarán (atribuido)"];
 
 const OBRAS = [
   { shelf: 'Su vida, sus cartas y su Regla', works: [
     { id: 'confesiones', ruta: 'confessioni', title: 'Las confesiones', date: '397 – 401', parts: '13 libros', about: 'El relato de su vida contado a Dios en forma de oración. Recorre la infancia, los errores, la amistad, la búsqueda de la verdad y la conversión en Milán, y termina meditando sobre la memoria, el tiempo y la creación.', texts: [['Leer el texto completo en la Biblioteca Virtual Cervantes', 'https://www.cervantesvirtual.com/obra/confesiones--0/']] },
+    { id: 'vida-posidio', title: 'Vida de San Agustín', author: 'Posidio', date: 'Hacia 432 – 439', about: 'La primera biografía de Agustín, escrita por Posidio, obispo de Calama, que vivió junto a él cerca de cuarenta años. Cuenta cómo vivía, predicaba y servía, y cómo murió en Hipona.', url: 'https://www.augustinus.it/latino/vita_possidio/index.htm', urlNote: 'El texto de esta página está en latín.' },
     { id: 'retractaciones', ruta: 'ritrattazioni', title: 'Las retractaciones', date: '426 – 427', parts: '2 libros', about: 'Ya anciano, Agustín vuelve a leer todo lo que ha escrito. Obra por obra explica cuándo y por qué la compuso, y corrige lo que ya no diría igual.' },
     { id: 'cartas', ruta: 'lettere', title: 'Cartas', date: '386 – 430', parts: 'Cerca de 300 cartas', about: 'Su correspondencia con amigos, obispos, gobernantes y gente sencilla. Hay consultas de fe, consejos, pleitos y muestras de amistad que retratan de cerca al hombre y a su tiempo.' },
     { id: 'regla', ruta: 'regola', title: 'Regla a los siervos de Dios', short: 'La Regla', date: 'Hacia 397', parts: '8 capítulos', about: 'Un texto breve para vivir en comunidad con una sola alma y un solo corazón orientados hacia Dios. Habla de compartir los bienes, orar, cuidarse, perdonar y servir. Es la Regla que seguimos los agustinos.' },

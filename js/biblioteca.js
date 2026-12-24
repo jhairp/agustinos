@@ -6,7 +6,8 @@
   const TONES = ['rojo', 'crema', 'vino', 'cuero', 'rojo', 'carbon', 'vino', 'crema', 'cuero'];
   const HEIGHTS = [212, 196, 220, 204, 188, 216, 200];
   const WORKS = OBRAS.flatMap(s => s.works.map(w => ({ ...w, shelf: s.shelf })))
-    .map((w, i) => ({ ...w, tone: TONES[i % TONES.length], height: HEIGHTS[i % HEIGHTS.length] }));
+    .map((w, i) => ({ ...w, tone: TONES[i % TONES.length], height: HEIGHTS[i % HEIGHTS.length], art: i % PINTORES.length }));
+  const artSrc = w => `${BASE}assets/img/portadas/${String(w.art + 1).padStart(2, '0')}.jpg`;
   const find = id => WORKS.find(w => w.id === id);
 
   const stage = $('#bookStage'), book = $('#book3d'), lid = $('#bookLid'), cover = $('#bookCover'), reader = $('#reader');
@@ -30,7 +31,7 @@
 
   /* --- Búsqueda: los libros que no coinciden se apagan --- */
   const count = $('#libraryCount');
-  const total = `${WORKS.length} obras en el estante`;
+  const total = `${WORKS.length} libros en el estante`;
   count.textContent = total;
   $('#librarySearch').addEventListener('input', e => {
     const q = plain(e.target.value.trim());
@@ -90,9 +91,9 @@
     $('#bookSide').innerHTML = spineTitle(w);
     $('.book-page').textContent = w.title;
     cover.innerHTML = `
-      <img src="${BASE}assets/img/portada-obras.jpg" alt="" width="620" height="824">
+      <img src="${artSrc(w)}" alt="" width="500" height="650">
       <span class="cover-title${w.title.length > 34 ? ' is-long' : ''}">${escapeHtml(w.title)}</span>
-      <span class="cover-author">San Agustín</span>`;
+      <span class="cover-author">${escapeHtml(w.author || 'San Agustín')}</span>`;
     cover.setAttribute('aria-label', `Abrir el libro: ${w.title}`);
     lid.style.transform = SHUT_LID;
     book.style.visibility = '';
@@ -149,7 +150,8 @@
     const facts = [['Fecha', w.date], ['Extensión', w.parts]].filter(f => f[1]);
     reader.innerHTML = `
       <div class="reader-left">
-        <img src="${BASE}assets/img/portada-obras.jpg" alt="" width="620" height="824">
+        <img src="${artSrc(w)}" alt="" width="500" height="650">
+        <p class="reader-credit">Pintura: ${escapeHtml(PINTORES[w.art])}</p>
         <p class="reader-shelf">${escapeHtml(w.shelf)}</p>
         <h2>${escapeHtml(w.title)}</h2>
         <dl class="facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${escapeHtml(v)}</dd></div>`).join('')}</dl>
@@ -161,7 +163,8 @@
           <h3>${w.reader ? 'Otra edición' : 'Leer la obra completa'}</h3>
           ${(w.texts || []).map(([label, href]) => link(label, href)).join('')}
           ${DIRECT_LINKS
-            ? link('Leer en www.augustinus.it', `${AUGUSTINUS}spagnolo/${w.ruta}/index.htm`)
+            ? `${link('Abrir este libro en augustinus.it', w.url || `${AUGUSTINUS}spagnolo/${w.ruta}/index.htm`)}
+               ${w.urlNote ? `<p>${escapeHtml(w.urlNote)}</p>` : ''}`
             : `${link('Ir a www.augustinus.it', AUGUSTINUS)}
                <p>La página de inicio está en italiano. Entra en la versión española de las obras completas y elige «${escapeHtml(w.title)}».</p>`}
         </div>

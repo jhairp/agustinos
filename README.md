@@ -9,7 +9,7 @@ index.html                 Portada
 pages/
   quienes-somos.html       Carisma, historia, organización, santos y Fray Antonio de la Calancha
   san-agustin.html         Vida y obras de San Agustín
-  biblioteca.html          Estante con las 105 obras de San Agustín
+  biblioteca.html          Estante con las obras de San Agustín
   presencia.html           Estructura del Vicariato, mapa y comunidades por departamento
   que-hacemos.html         Colegios, Santa Rita, Teologado, parroquias y misiones
   ser-agustino.html        Vocaciones: itinerario, preguntas frecuentes y formulario

@@ -94,7 +94,7 @@
 }
 .book-cover::before { content: ""; position: absolute; inset: 3%; border: 1px solid var(--filete); pointer-events: none; }
 .book-cover::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 10px; background: rgba(0, 0, 0, 0.16); }
-.book-cover img { width: 74%; height: 54%; object-fit: cover; object-position: 50% 30%; border: 1px solid var(--filete); }
+.book-cover img { width: 74%; height: 54%; object-fit: cover; object-position: 50% 25%; border: 1px solid var(--filete); }
 .cover-title {
   margin-block: auto; font-family: var(--font-display); font-size: clamp(1.5rem, calc(var(--bw) * 0.092), 2.5rem);
   line-height: 1.12; text-wrap: balance;
@@ -115,7 +115,8 @@
 .reader:focus { outline: none; }
 .reader-left, .reader-right { min-width: 0; padding: clamp(1.5rem, 3vw, 2.75rem); overflow-y: auto; overscroll-behavior: contain; }
 .reader-left { display: flex; flex-direction: column; border-right: 1px solid var(--linea); }
-.reader-left img { width: 46%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; margin-bottom: 1.5rem; }
+.reader-left img { width: 46%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 25%; margin-bottom: 0.5rem; }
+.reader-credit { font-size: var(--fs-xs); color: var(--gris); margin-bottom: 1.25rem; }
 .reader-shelf { font-family: var(--font-serif); font-style: italic; color: var(--rojo); font-size: var(--fs-sm); margin-bottom: 0.5rem; }
 .reader h2 { font-size: clamp(1.7rem, 2.6vw, 2.5rem); }
 .reader-left .facts { margin-top: auto; padding-top: 1.5rem; }
@@ -138,6 +139,7 @@
   .reader-left { display: block; border-right: 0; padding-bottom: 0; }
   .reader-left::after { content: ""; display: block; clear: both; }
   .reader-left img { float: right; width: 30%; margin: 0 0 1rem 1rem; }
+  .reader-credit { margin-bottom: 0.75rem; }
   .reader-left .facts { padding-top: 1.25rem; clear: both; }
   .reader-right { padding-bottom: 3rem; }
 }
