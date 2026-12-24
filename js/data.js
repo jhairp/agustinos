@@ -356,7 +356,7 @@ Durante las ponencias se analizó cómo la práctica de la interioridad agustini
     },
     {
       q: "¿Cómo puedo colaborar o ser voluntario en las obras sociales y misiones agustinianas?",
-      a: "Puedes sumarte como voluntario en nuestras campañas pastorales en los Yungas, participar en las actividades juveniles o colaborar con donaciones y apoyo para proyectos educativos y sociales comunicándote a través de nuestro formulario de contacto o en las sedes de La Paz y Cochabamba."
+      a: "Puedes sumarte como voluntario en nuestras campañas pastorales en los Yungas, participar en las actividades juveniles o colaborar con donaciones y apoyo para proyectos educativos y sociales comunicándote a través de nuestro formulario de contacto o en las sedes de La Paz y Cochabamba. Los datos de la cuenta para donaciones están en la página de Contacto, en «Colabora con nuestras obras»."
     }
   ]
 };

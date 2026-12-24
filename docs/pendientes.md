@@ -12,7 +12,6 @@ Decisión del 21-12-2026: en esta fase solo se rediseña y **la información del
 
 | Dato | Dónde aparece | Motivo |
 |---|---|---|
-| Cuenta bancaria «BNB · Vicariato Agustino de Bolivia · N° 150-128945-01» | Contacto → Colabora | Es una cuenta para donaciones: hay que confirmarla con la administración antes de publicar |
 | Teléfono de cada comunidad | `js/data.js`, `js/components.js` (menú y footer), Contacto | Desde el 23-12-2026 todo el sitio usa +591 63432620, por indicación de Jhair. Si alguna comunidad tiene número propio, cambiarlo en `js/data.js` |
 | Correos `@agustinosbolivia.org` (vicariato, teologado, vocaciones, misiones, santacruz) | `js/data.js`, header/footer, Contacto | Confirmar que el dominio y los buzones existen |
 | Horario de secretaría «L-V 08:30-12:30 / 14:30-18:00» | Contacto | Sin verificar |
