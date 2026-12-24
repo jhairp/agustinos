@@ -12,7 +12,7 @@ Faltan también las 5 fotos reales de comunidades: `comunidad-colegio-cochabamba
 
 ## Video de portada
 
-`assets/video/portada-720.mp4` (computadora) y `portada-480.mp4` (celular), sin pista de sonido, con `portada-video.jpg` como imagen de espera. Es una versión aligerada de [Saint Augustine Medal 2025](https://augustinian.org//wp-content//uploads//2025//09//Saint_Augustine_Medal_2025_1.mp4), de augustinian.org; el original pesa 110 MB. `hero-comunidad.jpg` ya no aparece en la portada, pero se usa para la vista previa al compartir.
+`assets/video/portada-1080.mp4` (computadora) y `portada-720.mp4` (celular), sin pista de sonido, con `portada-video.jpg` como imagen de espera. Es una versión aligerada de [Saint Augustine Medal 2025](https://augustinian.org//wp-content//uploads//2025//09//Saint_Augustine_Medal_2025_1.mp4), de augustinian.org; el original pesa 110 MB. `hero-comunidad.jpg` ya no aparece en la portada, pero se usa para la vista previa al compartir.
 
 ## Estilo común (añadir a cada prompt)
 
