@@ -9,6 +9,7 @@ index.html                 Portada
 pages/
   quienes-somos.html       Carisma, historia, organización, santos y Fray Antonio de la Calancha
   san-agustin.html         Vida y obras de San Agustín
+  biblioteca.html          Estante con las 105 obras de San Agustín
   presencia.html           Estructura del Vicariato, mapa y comunidades por departamento
   que-hacemos.html         Colegios, Santa Rita, Teologado, parroquias y misiones
   ser-agustino.html        Vocaciones: itinerario, preguntas frecuentes y formulario
@@ -19,7 +20,10 @@ css/
   layout.css               Base, header, menú móvil, encabezado de página y footer
   components.css           Botones, fotos, formularios, preguntas, modales y buscador
   pages.css                Composiciones propias de cada página
+  biblioteca.css           Estante, libro en 3D y lector de la Biblioteca
 js/
+  obras.js                 Catálogo de la Biblioteca: títulos, fechas, presentaciones y enlaces
+  biblioteca.js            Animación del libro, búsqueda y lector
   data.js                  Comunidades, noticias, santos, citas y preguntas frecuentes
   components.js            Íconos, header, footer, modales y mapa
   main.js                  Comportamiento común y de cada página

@@ -6,7 +6,7 @@ Decisión del 21-12-2026: en esta fase solo se rediseña y **la información del
 
 - **Los formularios todavía no envían nada.** Contacto y Vocaciones muestran «tu mensaje ha sido enviado», pero el sitio es estático y los datos se pierden. Ya era así antes del rediseño. Hay que conectarlos a un servicio de formularios o a un correo.
 - **Fotos:** faltan las 5 fotos reales de las comunidades (ver «Fotos reales necesarias»). Hasta que se guarden en `assets/img/`, los visitantes ven un recuadro con el nombre del archivo en Presencia. El resto de las imágenes ya está: son de ambiente, generadas con IA.
-- **Vista previa al compartir (Open Graph):** usa `https://agustinos.vercel.app`. Si el sitio cambia de dominio, actualizar `og:url` y `og:image` en las 8 páginas.
+- **Vista previa al compartir (Open Graph):** usa `https://agustinos.vercel.app`. Si el sitio cambia de dominio, actualizar `og:url` y `og:image` en las 9 páginas.
 
 ## Datos por confirmar
 
@@ -23,6 +23,7 @@ Decisión del 21-12-2026: en esta fase solo se rediseña y **la información del
 | Cita atribuida a Fray Antonio de la Calancha y otras citas de santos en `data.js` | Quiénes somos | Confirmar la fuente |
 | San Nicolás de Tolentino: ¿Cochabamba o La Paz? | Presencia, Contacto y footer lo sitúan en La Paz (Mercado y Ayacucho) | Qué hacemos ya lo sitúa en Cochabamba (Tupuraya), por indicación de Jhair. Confirmar qué casa es la sede de La Paz |
 | Dirección del Colegio San Agustín | `js/data.js` | El sitio dice Av. Ramón Rivero y Pantaleón Dalence; la información pública del colegio, Av. América Este 1359 |
+| Permiso para enlazar cada obra en augustinus.it | Biblioteca | Sus normas solo permiten enlazar la página de inicio. Con su permiso (agustinos@augustinus.it), poner `DIRECT_LINKS = true` en `js/obras.js` |
 | Permiso de uso del video de portada | Portada | Es de augustinian.org; conviene avisarles o pedir su autorización |
 | Kínder Santa Rita | Qué hacemos | No hay información pública: faltan dirección, horarios, edades y teléfono |
 | Dirección y datos de los cinco templos de la parroquia Santísima Trinidad | Qué hacemos | Los nombres vienen de la página de la OALA; confirmar con la parroquia |

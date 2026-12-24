@@ -53,6 +53,7 @@ const NAV = [
     ['Fray Antonio de la Calancha', 'pages/quienes-somos.html#fray-calancha']
   ] },
   { id: 'san-agustin', label: 'San Agustín', href: 'pages/san-agustin.html' },
+  { id: 'biblioteca', label: 'Biblioteca', href: 'pages/biblioteca.html' },
   { id: 'presencia', label: 'Presencia', href: 'pages/presencia.html' },
   { id: 'que-hacemos', label: 'Qué hacemos', href: 'pages/que-hacemos.html', sub: [
     ['Colegio Suizo Alemán', 'pages/que-hacemos.html#suizo-aleman'],
