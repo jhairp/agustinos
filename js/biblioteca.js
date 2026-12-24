@@ -163,7 +163,7 @@
           <h3>${w.reader ? 'Otra edición' : 'Leer la obra completa'}</h3>
           ${(w.texts || []).map(([label, href]) => link(label, href)).join('')}
           ${DIRECT_LINKS
-            ? `${link('Abrir este libro en augustinus.it', w.url || `${AUGUSTINUS}spagnolo/${w.ruta}/index.htm`)}
+            ? `${link('Abrir este libro en augustinus.it', w.url || `${AUGUSTINUS}spagnolo/${w.ruta}/index2.htm`)}
                ${w.urlNote ? `<p>${escapeHtml(w.urlNote)}</p>` : ''}`
             : `${link('Ir a www.augustinus.it', AUGUSTINUS)}
                <p>La página de inicio está en italiano. Entra en la versión española de las obras completas y elige «${escapeHtml(w.title)}».</p>`}
