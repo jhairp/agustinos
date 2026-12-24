@@ -29,6 +29,51 @@
   spines.forEach(b => b.parentElement.style.setProperty('--h', `${find(b.dataset.work).height}px`));
   const spineOf = id => spines.find(b => b.dataset.work === id);
 
+  /* --- Repisas con más libros de los que caben: flechas, aviso y un deslizamiento de muestra --- */
+  const rows = $$('.shelf-books').map((row, i) => {
+    const wrap = document.createElement('div');
+    wrap.className = 'shelf-scroll';
+    row.before(wrap);
+    wrap.append(row);
+    const hint = document.createElement('p');
+    hint.className = 'shelf-more';
+    hint.textContent = `${OBRAS[i].works.length} libros. Desliza para ver más`;
+    wrap.before(hint);
+    const arrows = [-1, 1].map(dir => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = `shelf-arrow shelf-arrow--${dir < 0 ? 'prev' : 'next'}`;
+      b.setAttribute('aria-label', `${dir < 0 ? 'Libros anteriores' : 'Más libros'}: ${OBRAS[i].shelf}`);
+      b.innerHTML = icon('arrow-right');
+      b.addEventListener('click', () => row.scrollBy({ left: dir * row.clientWidth * 0.75, behavior: still.matches ? 'instant' : 'smooth' }));
+      wrap.append(b);
+      return b;
+    });
+    const update = () => {
+      const max = row.scrollWidth - row.clientWidth;
+      hint.hidden = max < 2;
+      arrows[0].hidden = row.scrollLeft < 2;
+      arrows[1].hidden = row.scrollLeft > max - 2;
+    };
+    row.addEventListener('scroll', update, { passive: true });
+    new ResizeObserver(update).observe(row);
+    return row;
+  });
+
+  // La primera vez que una repisa aparece, se mueve un poco y vuelve
+  if ('IntersectionObserver' in window && !still.matches) {
+    const peek = new IntersectionObserver(entries => entries.forEach(({ target: row, isIntersecting }) => {
+      if (!isIntersecting) return;
+      peek.unobserve(row);
+      if (row.scrollWidth - row.clientWidth < 2 || row.scrollLeft || location.hash) return;
+      let touched = false;
+      row.addEventListener('pointerdown', () => { touched = true; }, { once: true });
+      setTimeout(() => { if (!touched) row.scrollTo({ left: 90, behavior: 'smooth' }); }, 350);
+      setTimeout(() => { if (!touched) row.scrollTo({ left: 0, behavior: 'smooth' }); }, 1100);
+    }), { threshold: 0.8 });
+    rows.forEach(row => peek.observe(row));
+  }
+
   /* --- Búsqueda: los libros que no coinciden se apagan --- */
   const count = $('#libraryCount');
   const total = `${WORKS.length} libros en el estante`;

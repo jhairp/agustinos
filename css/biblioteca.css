@@ -61,6 +61,21 @@
 .tone-cuero { --tela: var(--cuero); --letra: #FFFFFF; --filete: var(--dorado); }
 .tone-carbon { --tela: var(--carbon); --letra: #FFFFFF; --filete: var(--dorado); }
 
+/* --- Repisas que se deslizan --- */
+.shelf-more { padding: 0.15rem 1rem 0; font-size: var(--fs-xs); color: var(--dorado); }
+.shelf-scroll { position: relative; }
+.shelf-arrow {
+  position: absolute; top: 50%; z-index: 1; display: flex; align-items: center; justify-content: center;
+  width: var(--tap); height: 64px; transform: translateY(-50%); background: var(--pergamino); color: var(--rojo);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+.shelf-arrow[hidden], .shelf-more[hidden] { display: none; }
+.shelf-arrow--prev { left: 0; border-radius: 0 var(--r) var(--r) 0; }
+.shelf-arrow--next { right: 0; border-radius: var(--r) 0 0 var(--r); }
+.shelf-arrow--prev .icon { transform: scaleX(-1); }
+.shelf-arrow:hover { color: var(--rojo-oscuro); }
+.shelf-arrow:focus-visible { outline-color: var(--pergamino); }
+
 /* --- Escena --- */
 /* Registrada para poder animar el grosor del libro */
 @property --bd { syntax: '<length>'; inherits: true; initial-value: 46px; }
